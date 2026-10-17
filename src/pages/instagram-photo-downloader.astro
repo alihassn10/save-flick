@@ -1,0 +1,54 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { SITE } from '../config/site';
+
+const steps = [
+  { title: 'Copy the post link', text: 'Tap the three dots (…) or the Share icon on the photo post and choose Copy link.' },
+  { title: 'Paste it above', text: 'Paste the instagram.com/p/… link and press Download.' },
+  { title: 'Save the photos', text: 'Tap a photo to save it, or use Download all for a whole carousel.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I download photos from Instagram?',
+    a: 'Copy the post link, paste it above and press Download. Every photo in the post appears, in the largest size Instagram serves.',
+  },
+  {
+    q: 'Can I download all photos from a carousel at once?',
+    a: 'Yes. Press Download all and each image saves as a separate JPG. If your browser asks to allow multiple downloads, choose Allow.',
+  },
+  {
+    q: 'What size are the photos?',
+    a: 'The largest version Instagram makes public, usually 1080 pixels wide.',
+  },
+  {
+    q: 'Can I download a profile picture?',
+    a: 'Not yet. This tool works with post links.',
+  },
+  {
+    q: 'Where do photos save on iPhone?',
+    a: 'Safari saves them to Files → Downloads. Open a photo and use Share → Save Image to add it to Photos.',
+  },
+];
+---
+
+<ToolPage
+  title={`Instagram Photo Downloader: Save IG Photos & Carousels | ${SITE.name}`}
+  description="Download Instagram photos and every image from carousel posts in full size. Download all in one tap. Free, no login."
+  eyebrow="Instagram photos · Carousels"
+  h1="Instagram Photo Downloader"
+  subtitle="Save every photo from a public Instagram post, including whole carousels, in full size."
+  placeholder="Paste an Instagram photo post link"
+  steps={steps}
+  faqs={faqs}
+>
+  <h2>Every photo, in full size</h2>
+  <p>
+    Instagram doesn't let you save other people's photos, and screenshots crop and shrink them. {SITE.name} gives you
+    the original image files, one per photo, so carousels don't turn into a single screenshot.
+  </p>
+  <h3>Mixed posts</h3>
+  <p>Carousels that mix photos and videos are split up: photos appear in the grid, videos get their own MP4 buttons.</p>
+  <h3>Videos and Reels</h3>
+  <p>See the <a href="/instagram-video-downloader">Instagram video downloader</a> and the <a href="/instagram-reels-downloader">Reels downloader</a>.</p>
+</ToolPage>

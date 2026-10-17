@@ -1,0 +1,84 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { SITE } from '../config/site';
+
+const steps = [
+  { title: 'Copy the link', text: 'In Facebook, Instagram or TikTok, tap Share on the video and choose Copy link.' },
+  { title: 'Paste it here', text: 'Paste into the box above, or tap Paste. We detect the platform automatically.' },
+  { title: 'Pick a file', text: 'Choose the quality you want. You see the resolution and file size before you save.' },
+];
+
+const faqs = [
+  {
+    q: `Is ${SITE.name} free?`,
+    a: `Yes. ${SITE.name} is free, with no sign-up and no daily limit for normal use. Ads keep the lights on.`,
+  },
+  {
+    q: 'Which links work?',
+    a: 'Facebook videos, Reels and Watch links; Instagram Reels, videos and photo posts (including carousels); TikTok videos, photo slideshows and sounds. Instagram Stories are not supported yet because they need a login.',
+  },
+  {
+    q: 'What is the best quality I can get?',
+    a: 'Whatever the platform stores. On Facebook that is often 1080p or 1440p, which we build by joining the separate video and audio streams. TikTok usually tops out at 720p. Each button shows the real resolution.',
+  },
+  {
+    q: 'Why do some Facebook downloads say AV1?',
+    a: 'Facebook only stores its highest resolutions in the AV1 format. AV1 plays in current Chrome, Edge, Firefox and on recent phones. If your device can’t play it, pick the HD option, which uses H.264 and plays everywhere.',
+  },
+  {
+    q: 'Can I download private videos?',
+    a: 'No. We only fetch content that is public. Private accounts, friends-only posts and private groups stay private.',
+  },
+  {
+    q: 'Do you keep copies of the videos?',
+    a: 'No. Files stream from the platform through our server straight to your device. We don’t store them or keep a history of your downloads. The “Recent” list lives only in your own browser.',
+  },
+  {
+    q: 'Can I install Save Flick like an app?',
+    a: 'Yes. In Chrome on Android, open the browser menu and choose Install app. Then you can share a video straight to Save Flick from Facebook, Instagram or TikTok.',
+  },
+];
+---
+
+<ToolPage
+  title={`${SITE.name}: Facebook, Instagram & TikTok Video Downloader (HD, No Watermark)`}
+  description="Download Facebook, Instagram and TikTok videos in HD. Up to 1440p on Facebook, TikTok without watermark, every photo from slideshows and carousels. Free, no app."
+  eyebrow="Free · No sign-up · No watermark"
+  h1="Save any video from Facebook, Instagram & TikTok"
+  subtitle="One box for every link. See the real quality and file size, preview it, then save it in HD."
+  steps={steps}
+  faqs={faqs}
+>
+  <h2>One downloader for three platforms</h2>
+  <p>
+    Most downloaders make you find the right page for each app. {SITE.name} reads the link you paste, works out
+    whether it's Facebook, Instagram or TikTok, and lists every file inside it: video, audio, photos and the cover image.
+  </p>
+
+  <h3>Facebook</h3>
+  <p>
+    Public videos, Reels and Watch links, in up to <strong>1440p</strong> where Facebook has it, plus the classic HD
+    and SD files. See the <a href="/facebook-video-downloader">Facebook video downloader</a> and the
+    <a href="/facebook-reels-downloader">Reels downloader</a>.
+  </p>
+
+  <h3>Instagram</h3>
+  <p>
+    Reels, videos and photo posts from public accounts. Carousels come out as separate full-size photos and videos. Try the
+    <a href="/instagram-reels-downloader">Reels downloader</a>, <a href="/instagram-video-downloader">video downloader</a>
+    or <a href="/instagram-photo-downloader">photo downloader</a>.
+  </p>
+
+  <h3>TikTok</h3>
+  <p>
+    Videos <strong>without the watermark</strong>, the sound as an audio file, and every photo from slideshows. See the
+    <a href="/tiktok-downloader">TikTok downloader</a>, <a href="/tiktok-mp3-downloader">TikTok to MP3</a> and
+    <a href="/tiktok-slideshow-downloader">slideshow downloader</a>.
+  </p>
+
+  <h2>Please respect creators</h2>
+  <p>
+    Save videos you have the right to keep: your own posts, clips to watch offline, or content the creator lets you
+    share. If you repost something, credit the creator and ask first.
+  </p>
+</ToolPage>

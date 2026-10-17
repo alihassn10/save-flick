@@ -1,0 +1,54 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { SITE } from '../config/site';
+
+const steps = [
+  { title: 'Copy the post link', text: 'Tap the three dots (…) or the Share icon on the post and choose Copy link.' },
+  { title: 'Paste it above', text: 'Paste the instagram.com/p/… or /tv/… link and press Download.' },
+  { title: 'Download', text: 'Save the video as MP4. Carousels list every video and photo separately.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I download a video from Instagram?',
+    a: 'Copy the post’s link, paste it above and press Download. The video saves as an MP4 with sound.',
+  },
+  {
+    q: 'Does it work for IGTV?',
+    a: 'Yes. Older IGTV links (instagram.com/tv/…) work the same way as normal video posts.',
+  },
+  {
+    q: 'What if the post has several videos?',
+    a: 'Carousel posts are split into their individual videos and photos, each with its own download button.',
+  },
+  {
+    q: 'Can I download from private accounts?',
+    a: 'No. Only posts from public accounts can be downloaded.',
+  },
+  {
+    q: 'Why does it say Instagram is busy?',
+    a: 'Instagram sometimes limits how fast posts can be fetched. Wait a minute and try again.',
+  },
+];
+---
+
+<ToolPage
+  title={`Instagram Video Downloader: Save IG Videos in HD | ${SITE.name}`}
+  description="Download Instagram videos, IGTV and carousel videos in HD as MP4. No login, no app. Free on iPhone, Android and PC."
+  eyebrow="Instagram videos · IGTV"
+  h1="Instagram Video Downloader"
+  subtitle="Download videos from public Instagram posts and IGTV in HD, with sound. No login, nothing to install."
+  placeholder="Paste an Instagram post link"
+  steps={steps}
+  faqs={faqs}
+>
+  <h2>Download Instagram videos in HD</h2>
+  <p>
+    {SITE.name} handles every kind of Instagram video post: single videos, old IGTV uploads and carousels that mix
+    photos and videos. Each file gets its own button, with the resolution and size shown before you save it.
+  </p>
+  <h3>Copy the caption too</h3>
+  <p>Saving a recipe or tutorial? Use <strong>Copy caption</strong> to keep the text that went with the video.</p>
+  <h3>Looking for Reels?</h3>
+  <p>Reels links work in this box too, or use the dedicated <a href="/instagram-reels-downloader">Instagram Reels downloader</a>.</p>
+</ToolPage>

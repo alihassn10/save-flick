@@ -1,0 +1,27 @@
+---
+import TextPage from '../components/TextPage.astro';
+import { SITE } from '../config/site';
+---
+
+<TextPage eyebrow="Company" title={`About | ${SITE.name}`} description={`About ${SITE.name}, a free tool for saving public Facebook, Instagram and TikTok videos.`} h1={`About ${SITE.name}`}>
+  <p>
+    {SITE.name} is a small, independent web tool that helps people save public videos from Facebook, Instagram and TikTok to watch
+    offline, back up their own content, or keep clips they have permission to use.
+  </p>
+  <p>
+    We built it because most video downloaders are hard to use: fake download buttons, pop-up tabs and forced app
+    installs. Our goal is simple: paste a link, see exactly what you're getting, and save it with one tap.
+  </p>
+  <h2>What we stand for</h2>
+  <ul>
+    <li><strong>No tricks.</strong> One clear button per file. No fake buttons or forced redirects.</li>
+    <li><strong>Privacy.</strong> No account, no download history, and no stored copies of videos.</li>
+    <li><strong>Respect for creators.</strong> We only fetch public content, and we act quickly on copyright complaints.</li>
+  </ul>
+  <h2>Independent</h2>
+  <p>
+    {SITE.name} is not affiliated with, endorsed by or connected to Facebook, Instagram, Meta Platforms, TikTok or ByteDance.
+    All trademarks belong to their owners.
+  </p>
+  <p>Questions or feedback? <a href="/contact">Get in touch</a>.</p>
+</TextPage>

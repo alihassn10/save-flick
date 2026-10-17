@@ -1,0 +1,19 @@
+---
+import TextPage from '../components/TextPage.astro';
+import { SITE } from '../config/site';
+---
+
+<TextPage eyebrow="Company" title={`Contact | ${SITE.name}`} description={`Contact the ${SITE.name} team with questions, bug reports or copyright requests.`} h1="Contact us">
+  <p>We read every message and usually reply within 2 business days.</p>
+  <h2>Email</h2>
+  <p><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+  <h2>Reporting a problem</h2>
+  <p>If a link doesn't work, please include:</p>
+  <ul>
+    <li>The link you pasted.</li>
+    <li>Your device and browser (for example, iPhone with Safari).</li>
+    <li>The error message you saw.</li>
+  </ul>
+  <h2>Copyright</h2>
+  <p>For copyright and takedown requests, see our <a href="/dmca">DMCA policy</a>.</p>
+</TextPage>

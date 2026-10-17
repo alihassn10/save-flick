@@ -1,0 +1,63 @@
+---
+import TextPage from '../components/TextPage.astro';
+import { SITE } from '../config/site';
+---
+
+<TextPage eyebrow="Legal"
+  title={`Terms of Use | ${SITE.name}`}
+  description={`The terms for using ${SITE.name}, including acceptable use and copyright.`}
+  h1="Terms of Use"
+  updated="October 17, 2026"
+>
+  <p>By using {SITE.name}, you agree to these terms. If you don't agree, please don't use the site.</p>
+
+  <h2>What the service does</h2>
+  <p>
+    {SITE.name} lets you save publicly available videos, audio and images from Facebook, Instagram and TikTok. We do not host
+    any of this content. Files are fetched from the original platform when you request them.
+  </p>
+
+  <h2>Your responsibilities</h2>
+  <p>You may only download content that you have the right to download. That includes:</p>
+  <ul>
+    <li>content you created and own,</li>
+    <li>content whose owner has given you permission, and</li>
+    <li>content you save for personal, private offline viewing where the law allows it.</li>
+  </ul>
+  <p>
+    You must not use {SITE.name} to infringe copyright, re-upload other people's work as your own, or break the terms
+    of service of Facebook, Instagram, TikTok or any other platform. You are solely responsible for how you use downloaded files.
+  </p>
+
+  <h2>Acceptable use</h2>
+  <ul>
+    <li>Don't use bots, scripts or automated tools to make large numbers of requests.</li>
+    <li>Don't try to disrupt, overload or reverse-engineer the service.</li>
+    <li>Don't use the site for anything illegal.</li>
+  </ul>
+  <p>We may limit or block access for anyone who breaks these rules.</p>
+
+  <h2>No warranty</h2>
+  <p>
+    The service is provided "as is". Platforms change often, so some links may stop working temporarily. We don't
+    guarantee that the service will always be available or error-free.
+  </p>
+
+  <h2>Limitation of liability</h2>
+  <p>
+    To the extent permitted by law, {SITE.name} is not liable for any damages arising from your use of the site or of
+    any content you download.
+  </p>
+
+  <h2>Trademarks</h2>
+  <p>
+    Facebook and Instagram are trademarks of Meta Platforms, Inc. TikTok is a trademark of ByteDance Ltd. {SITE.name} is
+    not affiliated with or endorsed by either company.
+  </p>
+
+  <h2>Copyright complaints</h2>
+  <p>See our <a href="/dmca">DMCA policy</a>.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms. Continuing to use the site after changes means you accept them.</p>
+</TextPage>

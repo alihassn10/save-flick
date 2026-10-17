@@ -1,0 +1,152 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { PLATFORM_NAMES, SITE, TOOLS, type PlatformKey } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Structured data objects, rendered as JSON-LD. */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description, schema = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).href;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const year = new Date().getFullYear();
+const groups = (Object.keys(PLATFORM_NAMES) as PlatformKey[]).map((p) => ({
+  name: PLATFORM_NAMES[p],
+  tools: TOOLS.filter((t) => t.platform === p),
+}));
+const navLinks = [
+  { href: '/facebook-video-downloader', label: 'Facebook' },
+  { href: '/instagram-reels-downloader', label: 'Instagram' },
+  { href: '/tiktok-downloader', label: 'TikTok' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#fafafa" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-geist-mono" />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <!-- Ad network head script goes here once approved. -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+      }
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <header class="sticky top-0 z-30 border-b border-hairline bg-canvas/85 backdrop-blur">
+      <div class="page flex h-16 items-center justify-between gap-6">
+        <a href="/" aria-label={`${SITE.name} home`}><Logo /></a>
+
+        <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
+          {
+            navLinks.map((l) => (
+              <a
+                href={l.href}
+                class:list={[
+                  'rounded-full px-3 py-2 transition-colors hover:text-ink',
+                  path === l.href ? 'text-ink' : 'text-body',
+                ]}
+              >
+                {l.label}
+              </a>
+            ))
+          }
+          <a href="/how-to-download" class="rounded-full px-3 py-2 text-body transition-colors hover:text-ink">How it works</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="/#download" class="hidden h-8 items-center rounded-sm bg-primary px-3 text-button-md text-on-primary transition-opacity hover:opacity-85 sm:inline-flex">
+            Download a video
+          </a>
+          <details class="group relative md:hidden">
+            <summary class="flex size-10 cursor-pointer list-none items-center justify-center rounded-sm border border-hairline bg-elevated text-ink" aria-label="Menu">
+              <svg viewBox="0 0 24 24" class="size-5 group-open:hidden" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+              <svg viewBox="0 0 24 24" class="hidden size-5 group-open:block" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+            </summary>
+            <div class="absolute right-0 mt-2 w-64 rounded-md bg-elevated p-2 shadow-floating">
+              {
+                groups.map((g) => (
+                  <div class="py-1">
+                    <p class="px-3 py-1 font-mono text-eyebrow text-mute uppercase">{g.name}</p>
+                    {g.tools.map((t) => (
+                      <a href={t.href} class="block rounded-sm px-3 py-2 text-ink hover:bg-hairline-soft">
+                        {t.label}
+                      </a>
+                    ))}
+                  </div>
+                ))
+              }
+              <a href="/how-to-download" class="block rounded-sm border-t border-hairline px-3 py-2.5 text-ink hover:bg-hairline-soft">How it works</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-hairline bg-canvas py-16">
+      <div class="page grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="lg:col-span-2">
+          <Logo />
+          <p class="mt-4 max-w-xs text-body">
+            Save public Facebook, Instagram and TikTok videos you have the right to keep. Not affiliated with Meta or TikTok.
+          </p>
+        </div>
+        {
+          groups.map((g) => (
+            <div>
+              <p class="font-mono text-eyebrow text-mute uppercase">{g.name}</p>
+              <ul class="mt-4 space-y-2.5">
+                {g.tools.map((t) => (
+                  <li>
+                    <a href={t.href} class="text-body transition-colors hover:text-ink">
+                      {t.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <div class="page mt-12 flex flex-col gap-4 border-t border-hairline pt-6 text-body-sm text-mute sm:flex-row sm:items-center sm:justify-between">
+        <p>© {year} {SITE.name}</p>
+        <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Legal">
+          <a href="/about" class="hover:text-ink">About</a>
+          <a href="/how-to-download" class="hover:text-ink">How it works</a>
+          <a href="/contact" class="hover:text-ink">Contact</a>
+          <a href="/privacy-policy" class="hover:text-ink">Privacy</a>
+          <a href="/terms" class="hover:text-ink">Terms</a>
+          <a href="/dmca" class="hover:text-ink">DMCA</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

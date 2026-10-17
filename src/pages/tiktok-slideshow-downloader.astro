@@ -1,0 +1,58 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { SITE } from '../config/site';
+
+const steps = [
+  { title: 'Copy the slideshow link', text: 'Open the photo post in TikTok, tap Share and choose Copy link.' },
+  { title: 'Paste it above', text: 'Paste the link and press Download. Every photo in the post appears.' },
+  { title: 'Save photos or audio', text: 'Tap a photo to save it, use Download all, or save the music.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I download all photos from a TikTok slideshow?',
+    a: 'Paste the slideshow link above, press Download, then tap Download all. Each image saves as a separate full-size JPG.',
+  },
+  {
+    q: 'Are the photos watermarked?',
+    a: 'No. You get the original images uploaded to the post, without the TikTok logo.',
+  },
+  {
+    q: 'Can I save the music from a slideshow?',
+    a: 'Yes. The Audio only option next to the photos saves the slideshow’s sound.',
+  },
+  {
+    q: 'My browser only saved one photo. Why?',
+    a: 'Some browsers ask before a site downloads several files at once. Choose Allow, or tap each photo to save it one by one.',
+  },
+  {
+    q: 'Where do the photos go on iPhone?',
+    a: 'Safari saves them to Files → Downloads. Open a photo and use Share → Save Image to add it to Photos.',
+  },
+];
+---
+
+<ToolPage
+  title={`TikTok Slideshow Downloader: Save TikTok Photos | ${SITE.name}`}
+  description="Download every photo from a TikTok slideshow in full quality, without watermark, plus the music. Download all in one tap. Free, no app."
+  eyebrow="TikTok · Photo mode"
+  h1="TikTok Slideshow Downloader"
+  subtitle="Save every photo from a TikTok slideshow in full quality, plus the background music."
+  placeholder="Paste a TikTok slideshow link"
+  steps={steps}
+  faqs={faqs}
+>
+  <h2>Download TikTok photo posts</h2>
+  <p>
+    TikTok slideshows can't be saved as images from inside the app. You only get a video with the photos flicking past.
+    {SITE.name} pulls out each original photo so you can save them separately, in full resolution.
+  </p>
+  <h3>What you get</h3>
+  <ul>
+    <li>Every image in the post, in order, as JPG files.</li>
+    <li>A <strong>Download all</strong> button for the whole set.</li>
+    <li>The slideshow's music as an audio file.</li>
+  </ul>
+  <h3>Downloading a normal video?</h3>
+  <p>The same box handles both. See the <a href="/tiktok-downloader">TikTok video downloader</a> for details.</p>
+</ToolPage>

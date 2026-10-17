@@ -1,0 +1,59 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { SITE } from '../config/site';
+
+const steps = [
+  { title: 'Copy the TikTok link', text: 'Tap Share on the video or slideshow and choose Copy link.' },
+  { title: 'Paste it above', text: 'Paste the link and press Download. We find the sound used in the post.' },
+  { title: 'Save the audio', text: 'Tap the Audio only option to save the sound to your device.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I convert a TikTok to MP3?',
+    a: 'Paste the TikTok link above, press Download and choose “Audio only”. You get the sound used in the post as an audio file, usually MP3.',
+  },
+  {
+    q: 'Is it the full song?',
+    a: 'It is the exact sound clip attached to the TikTok, usually 15–60 seconds. For a full song, use a music service.',
+  },
+  {
+    q: 'Why is there no audio option for some videos?',
+    a: 'Some sounds are muted or removed for copyright reasons, so TikTok doesn’t provide the audio file. You can still download the video.',
+  },
+  {
+    q: 'Why did I get an M4A file instead of MP3?',
+    a: 'TikTok stores most sounds as MP3 and some as M4A (AAC). We give you the original file without re-encoding, so there is no quality loss. M4A plays on iPhone, Android, Windows and Mac.',
+  },
+  {
+    q: 'Can I use TikTok sounds in my own videos?',
+    a: 'Original sounds belong to their creators and songs to their rights holders. Use them for personal listening, or get permission before reusing them in content you publish.',
+  },
+];
+---
+
+<ToolPage
+  title={`TikTok to MP3: Download TikTok Audio & Sounds | ${SITE.name}`}
+  description="Convert TikTok to MP3 for free. Download the sound or song from any public TikTok video or slideshow. No app or sign-up."
+  eyebrow="TikTok · Audio"
+  h1="TikTok to MP3 Downloader"
+  subtitle="Save the sound from any TikTok video or slideshow in its original quality, in one tap."
+  placeholder="Paste a TikTok link to get the audio"
+  steps={steps}
+  faqs={faqs}
+>
+  <h2>Download TikTok sounds</h2>
+  <p>
+    Heard a voiceover, remix or meme sound you want to keep? Paste the TikTok link and {SITE.name} gives you the original
+    sound file attached to that post, usually an MP3, that plays on any device.
+  </p>
+  <h3>Good uses for TikTok audio</h3>
+  <ul>
+    <li>Keeping a voiceover or speech to listen to offline.</li>
+    <li>Identifying a song later with a music app.</li>
+    <li>Backing up sounds you created yourself.</li>
+    <li>Practising a dance or lip-sync without the video.</li>
+  </ul>
+  <h3>Want the video too?</h3>
+  <p>The same result lists the video downloads. You can also use the <a href="/tiktok-downloader">TikTok video downloader</a>.</p>
+</ToolPage>

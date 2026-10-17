@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* The Tailwind docs snapshot used by the agent skill is full of example classes; don't scan it. */
+@source not "../../.agents";
+@source not "../../.claude";
+
+/*
+ * Design tokens from DESIGN.md. Ink on near-white, hairline borders,
+ * colour reserved for the hero mesh gradient and the link blue.
+ */
+@theme {
+  --font-sans: var(--font-geist), Inter, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #171717;
+  --color-primary: #171717;
+  --color-on-primary: #ffffff;
+  --color-body: #4d4d4d;
+  --color-mute: #8f8f8f;
+  --color-faint: #a1a1a1;
+  --color-hairline: #ebebeb;
+  --color-hairline-soft: #f2f2f2;
+  --color-canvas: #fafafa;
+  --color-elevated: #ffffff;
+  --color-link: #0070f3;
+  --color-link-deep: #0761d1;
+  --color-link-soft: #d3e5ff;
+  --color-error: #ee0000;
+  --color-error-deep: #c50000;
+  --color-warning: #f5a623;
+  --color-warning-soft: #ffefcf;
+  --color-warning-deep: #ab570a;
+  --color-violet: #7928ca;
+  --color-cyan: #50e3c2;
+  --color-pink: #ff0080;
+  --color-develop-start: #007cf0;
+  --color-develop-end: #00dfd8;
+  --color-preview-start: #7928ca;
+  --color-preview-end: #ff0080;
+  --color-ship-start: #ff4d4d;
+  --color-ship-end: #f9cb28;
+
+  --text-display-xl: 48px;
+  --text-display-xl--line-height: 48px;
+  --text-display-xl--letter-spacing: -2.4px;
+  --text-display-xl--font-weight: 600;
+  --text-heading-lg: 32px;
+  --text-heading-lg--line-height: 40px;
+  --text-heading-lg--letter-spacing: -1.28px;
+  --text-heading-lg--font-weight: 600;
+  --text-heading-md: 20px;
+  --text-heading-md--line-height: 28px;
+  --text-heading-md--letter-spacing: -0.4px;
+  --text-heading-md--font-weight: 600;
+  --text-label-sm: 14px;
+  --text-label-sm--line-height: 20px;
+  --text-label-sm--letter-spacing: -0.28px;
+  --text-label-sm--font-weight: 500;
+  --text-eyebrow: 12px;
+  --text-eyebrow--line-height: 16px;
+  --text-eyebrow--font-weight: 500;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-button-lg: 16px;
+  --text-button-lg--line-height: 20px;
+  --text-button-lg--font-weight: 500;
+  --text-button-md: 14px;
+  --text-button-md--line-height: 20px;
+  --text-button-md--font-weight: 500;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill-category: 64px;
+  --radius-pill: 100px;
+
+  --shadow-whisper: 0px 1px 1px rgba(0, 0, 0, 0.04);
+  --shadow-floating: 0px 2px 2px rgba(0, 0, 0, 0.04), 0px 8px 16px -4px rgba(0, 0, 0, 0.08), inset 0 0 0 1px #ebebeb;
+
+  --container-page: 1200px;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-canvas font-sans text-body-md text-body antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-link;
+  }
+}
+
+/* Centred page container: 1200px max with a 16px gutter on phones, 24px from tablet up. */
+@utility page {
+  @apply mx-auto w-full max-w-(--container-page) px-4 sm:px-6;
+}
+
+/* The only decorative element: a soft multi-stop mesh behind the hero. */
+@utility hero-mesh {
+  background:
+    radial-gradient(40% 55% at 18% 30%, color-mix(in srgb, var(--color-develop-end) 22%, transparent), transparent 70%),
+    radial-gradient(38% 50% at 40% 10%, color-mix(in srgb, var(--color-develop-start) 18%, transparent), transparent 70%),
+    radial-gradient(40% 55% at 62% 18%, color-mix(in srgb, var(--color-preview-start) 16%, transparent), transparent 70%),
+    radial-gradient(35% 50% at 82% 32%, color-mix(in srgb, var(--color-preview-end) 14%, transparent), transparent 70%),
+    radial-gradient(30% 45% at 95% 8%, color-mix(in srgb, var(--color-ship-end) 18%, transparent), transparent 70%),
+    var(--color-canvas);
+}
+
+/* Long-form copy on tool and legal pages. */
+@layer components {
+  .rich-text h2 {
+    @apply mt-16 mb-4 text-heading-lg text-ink;
+  }
+  .rich-text h3 {
+    @apply mt-8 mb-2 text-heading-md text-ink;
+  }
+  .rich-text p,
+  .rich-text li {
+    @apply text-body-lg text-body;
+  }
+  .rich-text p {
+    @apply mb-4;
+  }
+  .rich-text ul {
+    @apply mb-4 list-disc space-y-1.5 pl-6;
+  }
+  .rich-text ol {
+    @apply mb-4 list-decimal space-y-1.5 pl-6;
+  }
+  .rich-text a {
+    @apply text-link underline-offset-2 hover:underline;
+  }
+  .rich-text strong {
+    @apply font-medium text-ink;
+  }
+  .rich-text code {
+    @apply rounded-sm border border-hairline bg-elevated px-1 py-0.5 font-mono text-[13px] text-ink;
+  }
+}

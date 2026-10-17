@@ -1,0 +1,19 @@
+---
+/**
+ * Reserved ad space. Paste the ad network's unit code inside the div once approved.
+ * A fixed min-height stops the page jumping when ads load (Core Web Vitals).
+ */
+interface Props {
+  slot: 'top' | 'middle' | 'bottom';
+}
+const { slot } = Astro.props;
+const enabled = import.meta.env.PUBLIC_ADS === 'on';
+---
+
+{
+  enabled && (
+    <div class="page my-10 flex min-h-[110px] items-center justify-center" data-ad-slot={slot}>
+      <span class="font-mono text-eyebrow text-faint uppercase">Advertisement</span>
+    </div>
+  )
+}
