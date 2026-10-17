@@ -84,6 +84,55 @@
   --container-page: 1200px;
 }
 
+/*
+ * Dark mode follows the system unless the header switch saved a choice,
+ * which the head script puts on <html data-theme>. dark: utilities use it too.
+ */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-theme="light"], [data-theme="light"] *)) {
+      @slot;
+    }
+  }
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+}
+
+/*
+ * Same roles as the light tokens: light ink on near-black, quiet hairlines,
+ * and brighter link/error tones for contrast. color-scheme keeps native
+ * controls and scrollbars in step.
+ */
+:root {
+  color-scheme: light;
+
+  @variant dark {
+    color-scheme: dark;
+
+    --color-ink: #ededed;
+    --color-primary: #ededed;
+    --color-on-primary: #0a0a0a;
+    --color-body: #a1a1a1;
+    --color-mute: #8f8f8f;
+    --color-faint: #6e6e6e;
+    --color-hairline: #2e2e2e;
+    --color-hairline-soft: #1f1f1f;
+    --color-canvas: #0a0a0a;
+    --color-elevated: #141414;
+    --color-link: #52a8ff;
+    --color-link-deep: #7cbcff;
+    --color-link-soft: #0d2847;
+    --color-error: #ff6166;
+    --color-error-deep: #ff9592;
+    --color-warning-soft: #2e1e05;
+    --color-warning-deep: #ffb224;
+
+    --shadow-whisper: 0px 1px 1px rgba(0, 0, 0, 0.4);
+    --shadow-floating: 0px 2px 2px rgba(0, 0, 0, 0.4), 0px 8px 16px -4px rgba(0, 0, 0, 0.6), inset 0 0 0 1px #2e2e2e;
+  }
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;

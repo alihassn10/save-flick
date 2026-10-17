@@ -3,7 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 import node from '@astrojs/node';
 import tailwindcss from '@tailwindcss/vite';
-import sitemap from '@astrojs/sitemap';
+import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
@@ -37,5 +37,25 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      serialize(item) {
+        const path = new URL(item.url).pathname;
+        if (path === '/') {
+          item.changefreq = ChangeFreqEnum.WEEKLY;
+          item.priority = 1.0;
+        } else if (path.endsWith('-downloader')) {
+          item.changefreq = ChangeFreqEnum.WEEKLY;
+          item.priority = 0.9;
+        } else if (path === '/how-to-download') {
+          item.changefreq = ChangeFreqEnum.MONTHLY;
+          item.priority = 0.7;
+        } else {
+          item.changefreq = ChangeFreqEnum.YEARLY;
+          item.priority = 0.3;
+        }
+        return item;
+      },
+    }),
+  ],
 });

@@ -1,9 +1,9 @@
 ---
 import TextPage from '../components/TextPage.astro';
-import { SITE } from '../config/site';
+import { SITE, TOOLS } from '../config/site';
 ---
 
-<TextPage eyebrow="Company" title={`About | ${SITE.name}`} description={`About ${SITE.name}, a free tool for saving public Facebook, Instagram and TikTok videos.`} h1={`About ${SITE.name}`}>
+<TextPage eyebrow="Company" title={`About Us | ${SITE.fullName}`} description={`About ${SITE.name}, a free tool for saving public Facebook, Instagram and TikTok videos in HD without watermarks or sign-ups.`} h1={`About ${SITE.name}`}>
   <p>
     {SITE.name} is a small, independent web tool that helps people save public videos from Facebook, Instagram and TikTok to watch
     offline, back up their own content, or keep clips they have permission to use.
@@ -12,16 +12,48 @@ import { SITE } from '../config/site';
     We built it because most video downloaders are hard to use: fake download buttons, pop-up tabs and forced app
     installs. Our goal is simple: paste a link, see exactly what you're getting, and save it with one tap.
   </p>
+
   <h2>What we stand for</h2>
   <ul>
-    <li><strong>No tricks.</strong> One clear button per file. No fake buttons or forced redirects.</li>
+    <li><strong>No tricks.</strong> One clear button per file. No fake buttons, pop-unders or forced redirects.</li>
     <li><strong>Privacy.</strong> No account, no download history, and no stored copies of videos.</li>
+    <li><strong>Quality.</strong> We show every available resolution and the file size before you download, up to 1080p and higher where the platform provides it.</li>
     <li><strong>Respect for creators.</strong> We only fetch public content, and we act quickly on copyright complaints.</li>
   </ul>
+
+  <h2>How it works</h2>
+  <p>
+    When you paste a link, our server reads the public post page, finds the original media files and lists them for
+    you with their quality and size. When you tap download, the file streams straight from the platform to your
+    device. Nothing is saved on our side. See <a href="/how-to-download">how to download</a> for step-by-step guides.
+  </p>
+
+  <h2>Our tools</h2>
+  <ul>
+    {TOOLS.map((t) => <li><a href={t.href}>{t.label}</a></li>)}
+  </ul>
+
+  <h2>Who it's for</h2>
+  <ul>
+    <li>Creators backing up their own Reels, TikToks and Facebook videos.</li>
+    <li>People saving clips to watch offline on a flight or with a weak connection.</li>
+    <li>Teachers, researchers and journalists keeping a copy of public content they are allowed to use.</li>
+  </ul>
+
+  <h2>How we keep it free</h2>
+  <p>
+    {SITE.name} is free and has no paid plan. Clearly labelled ads cover server and bandwidth costs. Ads never sit on
+    top of download buttons. Read our <a href="/privacy-policy">Privacy Policy</a> to learn how ads use cookies.
+  </p>
+
   <h2>Independent</h2>
   <p>
     {SITE.name} is not affiliated with, endorsed by or connected to Facebook, Instagram, Meta Platforms, TikTok or ByteDance.
     All trademarks belong to their owners.
   </p>
-  <p>Questions or feedback? <a href="/contact">Get in touch</a>.</p>
+
+  <h2>Get in touch</h2>
+  <p>
+    Found a link that doesn't work, or have an idea for a new tool? <a href="/contact">Contact us</a>. We read every message.
+  </p>
 </TextPage>

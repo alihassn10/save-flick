@@ -4,26 +4,45 @@ import { SITE } from '../config/site';
 ---
 
 <TextPage eyebrow="Legal"
-  title={`Privacy Policy | ${SITE.name}`}
-  description={`How ${SITE.name} handles your data: no accounts, no stored videos, and how ads and cookies work on this site.`}
+  title={`Privacy Policy | ${SITE.fullName}`}
+  description={`How ${SITE.name} handles your data: no accounts, no stored videos, and how Google ads and cookies work on this site.`}
   h1="Privacy Policy"
   updated="October 17, 2026"
 >
   <p>
-    This policy explains what information {SITE.name} ("we", "us") collects when you use {SITE.url.replace('https://', '')}
-    and how it is used.
+    This policy explains what information {SITE.name} ("we", "us", "our") collects when you use {SITE.domain} (the
+    "site"), how we use it, and the choices you have. By using the site you agree to this policy.
   </p>
 
-  <h2>Information you give us</h2>
-  <p>
-    When you paste a link, we send it to our server so we can fetch the public content from Facebook, Instagram or TikTok. We do not
-    ask for your name, email or social media login, and you do not need an account.
-  </p>
-
-  <h2>Videos and links</h2>
+  <h2>Summary</h2>
   <ul>
-    <li>We do not store copies of the videos, audio or photos you download. Files stream through our server to your device.</li>
-    <li>We do not keep a history of the links you paste tied to you.</li>
+    <li>You don't need an account, and we never ask for your social media login.</li>
+    <li>We don't store copies of the videos, audio or photos you download.</li>
+    <li>We keep short-lived server logs for security and to fix errors.</li>
+    <li>We show ads from Google AdSense, which uses cookies. You can opt out of personalised ads.</li>
+  </ul>
+
+  <h2>Information we collect</h2>
+  <h3>Links you paste</h3>
+  <p>
+    When you paste a link, your browser sends it to our server so we can fetch the public content from Facebook,
+    Instagram or TikTok. We use the link only to process that request and do not build a history of links tied to you.
+  </p>
+  <h3>Messages you send us</h3>
+  <p>
+    If you email us or use the contact form, we receive your name, email address and message. We use them only to
+    reply and keep them for as long as the conversation needs.
+  </p>
+  <h3>Log data</h3>
+  <p>
+    Like most websites, our servers automatically record technical information such as your IP address, browser type,
+    referring page, pages visited and the time of each request. We use it to keep the service running, prevent abuse
+    (for example, rate limiting) and fix errors. Logs are deleted after 30 days unless we need them to investigate abuse.
+  </p>
+
+  <h2>Videos and downloads</h2>
+  <ul>
+    <li>We do not host or store copies of the videos, audio or photos you download. Files stream through our server to your device.</li>
     <li>Download links we generate expire after one hour.</li>
     <li>
       High-resolution Facebook videos are joined from separate video and audio streams while they download. This happens
@@ -35,40 +54,106 @@ import { SITE } from '../config/site';
     </li>
   </ul>
 
-  <h2>Log data</h2>
+  <h2>Cookies</h2>
   <p>
-    Like most websites, our servers automatically record basic technical information such as IP address, browser
-    type, pages visited and the time of the request. We use it to keep the service running, prevent abuse (for
-    example, rate limiting) and fix errors, and we keep it only as long as needed for those purposes.
+    Cookies are small text files stored by your browser. {SITE.name} itself does not need cookies to work. Cookies on
+    this site are set by our advertising partners, as described below. You can block or delete cookies in your browser
+    settings, though some ads may then be less relevant.
   </p>
 
-  <h2>Cookies and advertising</h2>
+  <h2>Advertising and Google AdSense</h2>
   <p>
-    {SITE.name} is free because it shows ads. Our advertising partners may use cookies, web beacons or similar
-    technologies to show you ads and measure how they perform. These partners may collect information about your
-    visits to this and other websites to show ads that are more relevant to you.
+    {SITE.name} is free because it shows ads. We use Google AdSense to serve them.
   </p>
+  <ul>
+    <li>
+      Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this site and
+      other websites.
+    </li>
+    <li>
+      Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this
+      site and/or other sites on the internet.
+    </li>
+    <li>
+      You can opt out of personalised advertising from Google in
+      <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>. You can also opt
+      out of some third-party vendors' use of cookies for personalised advertising at
+      <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a> or, in Europe,
+      <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener">youronlinechoices.eu</a>.
+    </li>
+    <li>
+      Learn more in
+      <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use its services</a>.
+    </li>
+  </ul>
   <p>
-    You can block or delete cookies in your browser settings. Where required by law (for example in the EU, UK and
-    California), we ask for your consent before personalised ads are shown, and you can change your choice at any time.
+    If you opt out, you will still see ads, but they won't be based on your browsing. Visitors in the European Economic
+    Area, the UK and Switzerland are asked for consent through a Google-certified consent message before personalised
+    ads are shown, and can change their choice at any time.
   </p>
 
   <h2>Analytics</h2>
   <p>
-    We may use privacy-friendly analytics to understand which tools are used and improve the site. This data is
-    aggregated and not used to identify you.
+    We may use analytics to understand which tools are used and improve the site. This data is aggregated and is not
+    used to identify you.
+  </p>
+
+  <h2>How we use information</h2>
+  <ul>
+    <li>To provide the service and process your download requests.</li>
+    <li>To protect the site from abuse, spam and attacks.</li>
+    <li>To fix errors and improve the tools.</li>
+    <li>To show ads that keep the site free.</li>
+    <li>To reply when you contact us.</li>
+  </ul>
+  <p>We do not sell your personal information.</p>
+
+  <h2>Sharing</h2>
+  <p>We share information only:</p>
+  <ul>
+    <li>with service providers that help us run the site (hosting and advertising), under their own privacy terms;</li>
+    <li>when required by law, or to protect our rights and the safety of our users.</li>
+  </ul>
+
+  <h2>Your rights (GDPR and UK GDPR)</h2>
+  <p>
+    If you are in the EEA or the UK, you have the right to access, correct, delete or export personal data we hold
+    about you, to object to or restrict its use, and to withdraw consent at any time. We process log data on the basis
+    of our legitimate interest in running a secure service, and personalised ads on the basis of your consent. You can
+    also complain to your local data protection authority.
+  </p>
+
+  <h2>Your rights (California)</h2>
+  <p>
+    Under the CCPA/CPRA, California residents can ask what personal information we collect, ask us to delete it, and
+    opt out of its sale or sharing for targeted advertising. We do not sell personal information. To opt out of
+    personalised ads, use the Google Ads Settings link above.
   </p>
 
   <h2>Children</h2>
-  <p>{SITE.name} is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
-
-  <h2>Your rights</h2>
   <p>
-    Depending on where you live, you may have the right to access, correct or delete personal data we hold about you,
-    or to object to its use. Since we collect very little, there is usually nothing tied to you, but you can contact us
-    at <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> with any request.
+    {SITE.name} is not directed at children under 13, and we do not knowingly collect personal information from them.
+    If you believe a child has sent us personal information, contact us and we will delete it.
+  </p>
+
+  <h2>Security</h2>
+  <p>
+    The site is served over HTTPS, and download links are signed so they can't be reused by others. No method of
+    transmission over the internet is completely secure, but we work to protect the little data we handle.
+  </p>
+
+  <h2>Third-party links</h2>
+  <p>
+    The site links to Facebook, Instagram, TikTok and other websites. Their privacy practices are their own, and we
+    recommend reading their policies.
   </p>
 
   <h2>Changes</h2>
   <p>We may update this policy. The date at the top shows when it last changed.</p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions or requests about your privacy? Email
+    <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> or use our <a href="/contact">contact page</a>.
+  </p>
 </TextPage>

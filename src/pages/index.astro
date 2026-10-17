@@ -2,16 +2,57 @@
 import ToolPage from '../components/ToolPage.astro';
 import { SITE } from '../config/site';
 
+const keywords = [
+  'facebook video downloader',
+  'facebook video downloader online',
+  'instagram video downloader without mark',
+  'instagram video downloader hd',
+  'instagram video downloader online',
+  'tiktok video downloader without watermark',
+  'tiktok video downloader no watermark',
+  'tiktok video downloader hd',
+  'tiktok video downloader',
+];
+
 const steps = [
   { title: 'Copy the link', text: 'In Facebook, Instagram or TikTok, tap Share on the video and choose Copy link.' },
   { title: 'Paste it here', text: 'Paste into the box above, or tap Paste. We detect the platform automatically.' },
   { title: 'Pick a file', text: 'Choose the quality you want. You see the resolution and file size before you save.' },
 ];
 
+// Answers may use simple HTML (p, a, strong, ol, ul, li). The same markup goes into the FAQPage JSON-LD.
 const faqs = [
   {
-    q: `Is ${SITE.name} free?`,
-    a: `Yes. ${SITE.name} is free, with no sign-up and no daily limit for normal use. Ads keep the lights on.`,
+    q: 'Where can I download Facebook videos for free online?',
+    a: `<p>Right here. ${SITE.name} is a free Facebook video downloader online. Paste the link to a public Facebook video, Reel or Watch clip into the box at the top of this page and press <strong>Download</strong>. You can save it in SD, HD, 1080p or 1440p, with no sign-up, no app and no daily limit for normal use.</p>`,
+  },
+  {
+    q: 'Can we download FB videos?',
+    a: `<p>Yes, as long as the video is public. Facebook’s own <strong>Save</strong> button only bookmarks a video inside Facebook. To keep an MP4 on your phone or computer, copy the video’s link, paste it into ${SITE.name} and pick a quality. Videos from private profiles, friends-only posts and private groups can’t be downloaded. See the <a href="/facebook-video-downloader">Facebook 1080p downloader</a> for details.</p>`,
+  },
+  {
+    q: 'Can I download a TikTok video?',
+    a: `<p>Yes. TikTok’s built-in <strong>Save video</strong> option adds a watermark, and creators can turn it off. With ${SITE.name} you can save any public TikTok: tap <strong>Share → Copy link</strong> in TikTok, paste the link here and choose the HD file with no watermark, the watermarked file, or just the audio as MP3.</p>`,
+  },
+  {
+    q: 'What is the best TikTok video downloader?',
+    a: `<p>A good TikTok video downloader removes the watermark, keeps HD quality, works in your browser and doesn’t bury the download behind pop-ups. ${SITE.name} does all four: it saves the clean H.264 copy TikTok uses for playback, shows the real resolution before you download, and also handles slideshows and sounds. Try the <a href="/tiktok-downloader">TikTok video downloader without watermark</a>.</p>`,
+  },
+  {
+    q: 'Which TikTok app is best to download?',
+    a: `<p>You don’t need a separate app. Many “TikTok downloader” apps are full of ads or ask for permissions they don’t need. ${SITE.name} runs in Safari, Chrome or any modern browser. On Android you can also install it from the Chrome menu (<strong>Install app</strong>) and then share TikToks to it straight from the TikTok app.</p>`,
+  },
+  {
+    q: 'How to use Instagram video downloader?',
+    a: `<ol><li>Open the Reel or video in Instagram and tap <strong>Share</strong> (or the three dots) → <strong>Copy link</strong>.</li><li>Paste the link into the box at the top of this page.</li><li>Press <strong>Download</strong> and tap the file you want. It saves as an MP4 with sound.</li></ol><p>Carousel posts list every photo and video separately, each with its own button.</p>`,
+  },
+  {
+    q: 'What is the best Instagram video downloader?',
+    a: `<p>The best Instagram video downloader saves videos in HD, without a mark or logo, and doesn’t ask for your Instagram password. ${SITE.name} saves the original file Instagram’s web player streams, shows its resolution before you download, and works for Reels, videos, IGTV and carousels. Use the <a href="/instagram-video-downloader">Instagram video downloader HD</a> or the <a href="/instagram-reels-downloader">Reels downloader</a>.</p>`,
+  },
+  {
+    q: 'How to download Instagram video online?',
+    a: `<p>Copy the post’s link from Instagram, open ${SITE.name} in any browser, paste the link and press <strong>Download</strong>. Nothing to install and no login. On iPhone, Safari saves the video to <strong>Files → Downloads</strong>; on Android it goes to your Downloads folder and gallery; on a computer it lands in Downloads. Only posts from public accounts can be downloaded.</p>`,
   },
   {
     q: 'Which links work?',
@@ -19,7 +60,7 @@ const faqs = [
   },
   {
     q: 'What is the best quality I can get?',
-    a: 'Whatever the platform stores. On Facebook that is often 1080p or 1440p, which we build by joining the separate video and audio streams. TikTok usually tops out at 720p. Each button shows the real resolution.',
+    a: 'Whatever the platform stores. On Facebook that is often 1080p or 1440p, which we build by joining the separate video and audio streams. TikTok usually tops out at 720p HD. Each button shows the real resolution.',
   },
   {
     q: 'Why do some Facebook downloads say AV1?',
@@ -41,44 +82,119 @@ const faqs = [
 ---
 
 <ToolPage
-  title={`${SITE.name}: Facebook, Instagram & TikTok Video Downloader (HD, No Watermark)`}
-  description="Download Facebook, Instagram and TikTok videos in HD. Up to 1440p on Facebook, TikTok without watermark, every photo from slideshows and carousels. Free, no app."
+  title={`Facebook Video Downloader Online in HD | ${SITE.fullName}`}
+  description="Free Facebook video downloader online. Save FB videos in up to 1440p, Instagram videos in HD without mark, and TikTok videos without watermark. No app, no login."
   eyebrow="Free · No sign-up · No watermark"
-  h1="Save any video from Facebook, Instagram & TikTok"
-  subtitle="One box for every link. See the real quality and file size, preview it, then save it in HD."
+  h1="Facebook Video Downloader"
+  subtitle="Download Facebook videos online in up to 1440p HD. The same box saves Instagram videos in HD and TikTok videos with no watermark."
   steps={steps}
   faqs={faqs}
+  keywords={keywords}
+  stepsHeading="How to use the Facebook video downloader"
+  featuresHeading="Why Save Flick is the Facebook video downloader to keep"
 >
-  <h2>One downloader for three platforms</h2>
+  <h2>A free Facebook video downloader online</h2>
   <p>
-    Most downloaders make you find the right page for each app. {SITE.name} reads the link you paste, works out
-    whether it's Facebook, Instagram or TikTok, and lists every file inside it: video, audio, photos and the cover image.
+    {SITE.name} is a <strong>Facebook video downloader</strong> that runs in your browser. Paste the link to any public
+    Facebook video, Reel or Watch clip, and you get a list of every file Facebook has for it, from a small SD copy for
+    mobile data to a sharp 1080p or 1440p MP4 for a big screen. There is nothing to install, no account to create and
+    no limit on how many videos you save for personal use.
+  </p>
+  <p>
+    The same box works for Instagram and TikTok. Paste a link from any of the three apps and {SITE.name} works out
+    where it came from, so you never have to hunt for the right page. It is one Facebook video downloader online that
+    also handles your Instagram Reels and TikToks.
   </p>
 
-  <h3>Facebook</h3>
+  <h2>Download Facebook videos in real HD, up to 1440p</h2>
   <p>
-    Public videos, Reels and Watch links, in up to <strong>1440p</strong> where Facebook has it, plus the classic HD
-    and SD files. See the <a href="/facebook-video-downloader">Facebook video downloader</a> and the
-    <a href="/facebook-reels-downloader">Reels downloader</a>.
+    Most tools that call themselves a Facebook video downloader stop at the 720p "HD" file. That file is fine on a
+    phone, but Facebook often keeps the same video in <strong>1080p or 1440p</strong> as well. Those sharper versions
+    are stored as two separate streams, one for the picture and one for the sound, which is why simple downloaders
+    can't offer them.
+  </p>
+  <p>
+    {SITE.name} joins the two streams into a single MP4 while you download. Nothing is re-encoded, so you keep the
+    exact quality Facebook stores. Every button shows the real resolution and file size before you tap it, so you
+    know what you are getting.
+  </p>
+  <ul>
+    <li><strong>1080p and 1440p:</strong> the sharpest files, in the AV1 format Facebook uses for its top qualities.</li>
+    <li><strong>HD:</strong> Facebook's standard H.264 file, usually 720p, which plays on every device and editor.</li>
+    <li><strong>SD:</strong> a smaller file for slow connections or limited storage.</li>
+  </ul>
+  <p>
+    Links from pages, public profiles, public groups, Facebook Watch, Reels, <code>fb.watch</code> and <code>m.facebook.com</code> all work. Need more detail? See the full guide to <a href="/facebook-video-downloader">downloading Facebook videos in 1080p</a> or use the <a href="/facebook-reels-downloader">Facebook Reels downloader</a>.
   </p>
 
-  <h3>Instagram</h3>
+  <h2>Instagram video downloader online, in HD and without mark</h2>
   <p>
-    Reels, videos and photo posts from public accounts. Carousels come out as separate full-size photos and videos. Try the
-    <a href="/instagram-reels-downloader">Reels downloader</a>, <a href="/instagram-video-downloader">video downloader</a>
-    or <a href="/instagram-photo-downloader">photo downloader</a>.
+    When you save a Reel from inside the Instagram app, it gets the Instagram logo and the creator's username stamped
+    on it. {SITE.name} works as an <strong>Instagram video downloader without mark</strong>: it saves the original
+    file Instagram plays on its website, so nothing is added on top of the picture.
+  </p>
+  <p>
+    As an <strong>Instagram video downloader HD</strong> tool, it saves the same version Instagram's web player
+    streams, usually HD, and labels the real resolution on the button before you download. Reels, normal video posts, old IGTV uploads and carousels
+    are all supported. Carousels are split into separate photos and videos, each with its own button, and you can copy
+    the caption with one tap.
+  </p>
+  <p>
+    Because it is an <strong>Instagram video downloader online</strong>, it works the same on iPhone, Android and a
+    computer, and you never log in to Instagram through us. Try the dedicated <a href="/instagram-video-downloader">Instagram video downloader</a>, <a href="/instagram-reels-downloader">Reels downloader</a> or <a href="/instagram-photo-downloader">photo downloader</a>.
   </p>
 
-  <h3>TikTok</h3>
+  <h2>TikTok video downloader without watermark</h2>
   <p>
-    Videos <strong>without the watermark</strong>, the sound as an audio file, and every photo from slideshows. See the
-    <a href="/tiktok-downloader">TikTok downloader</a>, <a href="/tiktok-mp3-downloader">TikTok to MP3</a> and
-    <a href="/tiktok-slideshow-downloader">slideshow downloader</a>.
+    Every TikTok you save from the app has a bouncing TikTok logo and the username burned in. {SITE.name} is a <strong>TikTok video downloader without watermark</strong>: it fetches the clean copy of the same video, the one
+    TikTok uses for playback, so you get the full frame with no overlay.
+  </p>
+  <p>
+    It is also a <strong>TikTok video downloader HD</strong> option. We pick the best-quality H.264 version TikTok has,
+    usually 720p, which plays in every phone gallery, on every computer and in every editing app. If you'd rather keep
+    the credit visible, choose the watermarked file instead, or save just the sound as an MP3.
+  </p>
+  <p>
+    Short <code>vm.tiktok.com</code> links and whole share messages work too, and photo slideshows come out as separate
+    full-size images plus the music. For everything in one place, open the <a href="/tiktok-downloader">TikTok video downloader no watermark</a> page, the <a href="/tiktok-mp3-downloader">TikTok MP3 downloader</a> or the <a href="/tiktok-slideshow-downloader">slideshow downloader</a>.
+  </p>
+
+  <h2>Works on iPhone, Android and computers</h2>
+  <p>
+    {SITE.name} runs in any modern browser, so there is no app store to visit and nothing that asks for access to your
+    accounts.
+  </p>
+  <ul>
+    <li>
+      <strong>iPhone and iPad:</strong> use Safari. Downloads go to Files → Downloads. Open the video, tap Share, then
+      Save Video to move it to Photos.
+    </li>
+    <li>
+      <strong>Android:</strong> use Chrome. Files land in your Downloads folder and appear in your gallery. Install
+      {SITE.name} from the browser menu and you can share videos to it straight from Facebook, Instagram or TikTok.
+    </li>
+    <li>
+      <strong>Windows, Mac and Linux:</strong> copy the address from the browser bar, paste it here and the MP4 saves
+      to your Downloads folder.
+    </li>
+  </ul>
+
+  <h2>Private, fast and free of pop-ups</h2>
+  <p>
+    Files stream from Facebook, Instagram or TikTok through our server straight to your device. We don't store the
+    videos and we don't keep a history of what you download. The "Recent" list on this page lives only in your own
+    browser, and you can clear it at any time.
+  </p>
+  <p>
+    You also won't find fake "Download" buttons, redirects or a "choose a server" maze here. Each file gets one clear
+    button, and you can preview the video on the page to make sure it's the right one before you save it.
   </p>
 
   <h2>Please respect creators</h2>
   <p>
-    Save videos you have the right to keep: your own posts, clips to watch offline, or content the creator lets you
-    share. If you repost something, credit the creator and ask first.
+    A Facebook video downloader is a handy way to keep your own posts, watch clips offline or save something the
+    creator lets you share. Only download videos you have the right to keep. If you repost something, credit the
+    creator and ask first. Private accounts, friends-only posts and private groups are never accessible through
+    {SITE.name}. To report content, see our <a href="/dmca">DMCA page</a>.
   </p>
 </ToolPage>

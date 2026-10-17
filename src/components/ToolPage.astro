@@ -27,6 +27,11 @@ interface Props {
   steps: Step[];
   features?: Feature[];
   faqs: Faq[];
+  keywords?: string[];
+  /** Short page name for the breadcrumb schema. */
+  crumb?: string;
+  stepsHeading?: string;
+  featuresHeading?: string;
 }
 
 const DEFAULT_FEATURES: Feature[] = [
@@ -38,12 +43,28 @@ const DEFAULT_FEATURES: Feature[] = [
   { title: 'No pop-ups, no app', text: 'One clear button per file. No redirects, no “choose a server”, nothing to install.' },
 ];
 
-const { title, description, eyebrow, h1, subtitle, placeholder, steps, features = DEFAULT_FEATURES, faqs } = Astro.props;
+const {
+  title,
+  description,
+  eyebrow,
+  h1,
+  subtitle,
+  placeholder,
+  steps,
+  features = DEFAULT_FEATURES,
+  faqs,
+  keywords,
+  crumb = h1,
+  stepsHeading = 'Three steps, about ten seconds',
+  featuresHeading = "Built to be the downloader you don't have to fight with",
+} = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, SITE.url).href;
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 const related = TOOLS.filter((t) => t.href !== here);
+const isHome = here === '/';
+const orgId = `${SITE.url}/#organization`;
 
-const schema = [
+const schema: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -54,16 +75,38 @@ const schema = [
     operatingSystem: 'Any',
     browserRequirements: 'Requires a modern web browser',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@id': orgId },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      // Google allows simple HTML in answers; links must be absolute there.
+      acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/href="\//g, `href="${SITE.url}/`) },
+    })),
   },
+  isHome
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          { '@type': 'Organization', '@id': orgId, name: SITE.fullName, alternateName: SITE.name, url: SITE.url, logo: `${SITE.url}/icon-512.png`, email: SITE.contactEmail },
+          { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.fullName, alternateName: SITE.name, url: SITE.url, inLanguage: 'en', publisher: { '@id': orgId } },
+        ],
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: SITE.fullName, item: SITE.url },
+          { '@type': 'ListItem', position: 2, name: crumb, item: pageUrl },
+        ],
+      },
 ];
 ---
 
-<Layout title={title} description={description} schema={schema}>
+<Layout title={title} description={description} schema={schema} keywords={keywords}>
   <section class="hero-mesh border-b border-hairline">
     <div class="page pt-16 pb-20 text-center sm:pt-24 sm:pb-28">
       <p class="font-mono text-eyebrow text-body uppercase">{eyebrow}</p>
@@ -86,7 +129,7 @@ const schema = [
 
   <section class="page py-24">
     <p class="font-mono text-eyebrow text-mute uppercase">How it works</p>
-    <h2 class="mt-3 text-heading-lg text-ink">Three steps, about ten seconds</h2>
+    <h2 class="mt-3 text-heading-lg text-ink">{stepsHeading}</h2>
     <ol class="mt-10 grid gap-4 md:grid-cols-3">
       {
         steps.map((s, i) => (
@@ -103,7 +146,7 @@ const schema = [
   <section class="border-y border-hairline bg-elevated py-24">
     <div class="page">
       <p class="font-mono text-eyebrow text-mute uppercase">Why Save Flick</p>
-      <h2 class="mt-3 max-w-2xl text-heading-lg text-ink">Built to be the downloader you don't have to fight with</h2>
+      <h2 class="mt-3 max-w-2xl text-heading-lg text-ink">{featuresHeading}</h2>
       <div class="mt-10 grid gap-px overflow-hidden rounded-md border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
         {
           features.map((f) => (
@@ -130,11 +173,12 @@ const schema = [
       {
         faqs.map((f) => (
           <details class="group p-5">
-            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-label-sm text-ink">
-              {f.q}
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-ink">
+              <h3 class="text-label-sm">{f.q}</h3>
               <span class="mt-0.5 text-mute transition-transform group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-3 text-body-lg text-body">{f.a}</p>
+            {/* Answers are authored in the page files; plain text or simple HTML. */}
+            <div class="rich-text mt-3 text-body-lg text-body [&>*:last-child]:mb-0" set:html={f.a} />
           </details>
         ))
       }

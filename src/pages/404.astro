@@ -1,15 +1,10 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { TOOLS } from '../config/site';
+import ErrorPage from '../components/ErrorPage.astro';
 ---
 
-<Layout title="Page not found | Save Flick" description="This page does not exist." noindex>
-  <div class="page max-w-2xl! py-24 text-center">
-    <p class="font-mono text-eyebrow text-mute uppercase">404</p>
-    <h1 class="mt-3 text-heading-lg text-ink sm:text-display-xl">This page doesn't exist</h1>
-    <p class="mt-4 text-body-lg text-body">Try one of our downloaders instead.</p>
-    <div class="mt-8 flex flex-wrap justify-center gap-2">
-      {TOOLS.map((t) => <a href={t.href} class="rounded-pill-category border border-hairline bg-elevated px-4 py-2 text-button-md text-ink hover:shadow-floating">{t.label}</a>)}
-    </div>
-  </div>
-</Layout>
+<ErrorPage
+  code={404}
+  title="Page not found"
+  h1="This page doesn't exist"
+  message="The link may be broken or the page may have moved. Paste your video link on the homepage instead."
+/>

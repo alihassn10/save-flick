@@ -1,0 +1,19 @@
+---
+// Prerendered to 500.html and served for errors on on-demand routes. Astro logs the
+// error on the server; never show it to visitors, since it can leak internals.
+import ErrorPage from '../components/ErrorPage.astro';
+---
+
+<ErrorPage
+  code={500}
+  title="Something went wrong"
+  h1="Something went wrong on our end"
+  message="This is our fault, not yours. Try again in a moment. If it keeps happening, let us know on the contact page."
+>
+  <Fragment slot="actions">
+    {/* An empty href reloads whatever URL failed, since this page is served in its place. */}
+    <a href="" class="inline-flex h-10 items-center rounded-sm bg-primary px-4 text-button-md text-on-primary transition-opacity hover:opacity-85">Try again</a>
+    <a href="/" class="inline-flex h-10 items-center rounded-sm border border-hairline bg-elevated px-4 text-button-md text-ink hover:shadow-floating">Go to homepage</a>
+    <a href="/contact" class="inline-flex h-10 items-center rounded-sm border border-hairline bg-elevated px-4 text-button-md text-ink hover:shadow-floating">Contact us</a>
+  </Fragment>
+</ErrorPage>

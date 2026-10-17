@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE, TOOLS } from '../config/site';
+
+interface Props {
+  /** HTTP status shown as the eyebrow, e.g. 404. */
+  code: number;
+  title: string;
+  h1: string;
+  message: string;
+}
+const { code, title, h1, message } = Astro.props;
+---
+
+<Layout title={`${title} | ${SITE.fullName}`} description={message} noindex>
+  <div class="page max-w-2xl! py-24 text-center">
+    <p class="font-mono text-eyebrow text-mute uppercase">Error {code}</p>
+    <h1 class="mt-3 text-heading-lg text-ink sm:text-display-xl">{h1}</h1>
+    <p class="mt-4 text-body-lg text-body">{message}</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-2">
+      <slot name="actions">
+        <a href="/" class="inline-flex h-10 items-center rounded-sm bg-primary px-4 text-button-md text-on-primary transition-opacity hover:opacity-85">Go to homepage</a>
+      </slot>
+    </div>
+    <p class="mt-14 font-mono text-eyebrow text-mute uppercase">Or try a downloader</p>
+    <div class="mt-4 flex flex-wrap justify-center gap-2">
+      {TOOLS.map((t) => <a href={t.href} class="rounded-pill-category border border-hairline bg-elevated px-4 py-2 text-button-md text-ink hover:shadow-floating">{t.label}</a>)}
+    </div>
+  </div>
+</Layout>
