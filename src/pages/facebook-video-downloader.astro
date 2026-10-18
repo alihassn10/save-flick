@@ -1,0 +1,86 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { SITE } from '../config/site';
+
+const steps = [
+  { title: 'Copy the video link', text: 'On the video, tap Share → Copy link, or the three dots (…) → Copy link.' },
+  { title: 'Paste it above', text: 'Paste the Facebook link and press Download. Watch, Reels and share links all work.' },
+  { title: 'Choose a quality', text: 'Pick 1080p or 1440p for the sharpest file, HD for any device, or SD to save data.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I download a Facebook video?',
+    a: 'Copy the video’s link from the Share menu, paste it above and press Download. Then pick a quality and the MP4 saves to your device.',
+  },
+  {
+    q: 'Can I download Facebook videos in 1080p?',
+    a: 'Yes, when Facebook has it. Facebook keeps its 1080p and 1440p versions as separate video and audio streams. We join them into one MP4 as you download, with no quality loss.',
+  },
+  {
+    q: 'What is the difference between 1080p, HD and SD?',
+    a: '1080p and 1440p are the sharpest and use the AV1 format. HD is Facebook’s standard file, usually up to 720p in H.264, which plays everywhere. SD is a smaller, lower-resolution file that is handy on mobile data.',
+  },
+  {
+    q: 'The 1080p file won’t play. What should I do?',
+    a: 'Your player probably doesn’t support AV1 yet. Use VLC, a current browser, or download the HD option instead.',
+  },
+  {
+    q: 'Can I download videos from Facebook groups?',
+    a: 'Only from public groups. Private groups and friends-only posts need a login, so we can’t access them.',
+  },
+  {
+    q: 'Can I download a Facebook Live video?',
+    a: 'Yes, once the broadcast has ended and the replay is public. A stream that is still live can’t be saved yet.',
+  },
+  {
+    q: 'Which Facebook link formats work?',
+    a: 'facebook.com/…/videos/…, facebook.com/watch/?v=…, facebook.com/reel/…, facebook.com/share/v/…, fb.watch/… and m.facebook.com links.',
+  },
+];
+---
+
+<ToolPage
+  title={`Download Facebook Videos in 1080p & 1440p HD (MP4) | ${SITE.fullName}`}
+  description="Download Facebook videos in 1080p, 1440p, HD or SD as MP4 with sound. Public videos, Watch, Reels and fb.watch links. Free online, no login."
+  eyebrow="Facebook · Up to 1440p"
+  h1="Download Facebook Videos in 1080p HD"
+  subtitle="Download public Facebook videos in up to 1440p, with sound, as a single MP4. Free and without logging in."
+  placeholder="Paste a Facebook video link"
+  steps={steps}
+  faqs={faqs}
+  crumb="Facebook Video Downloader"
+  keywords={['download facebook videos 1080p', 'facebook video downloader online', 'fb video download hd']}
+>
+  <h2>Facebook videos in real HD</h2>
+  <p>
+    Most Facebook downloaders stop at the 720p "HD" file. Facebook often stores the same video at <strong>1080p or 1440p</strong>, but as two separate streams, one for picture and one for sound. {SITE.name} joins
+    them into one MP4 as you download, without re-encoding, so you get the full quality.
+  </p>
+  <p>
+    Every option shows its resolution and file size before you tap it. Pick the sharp version for a big screen, or SD
+    when you're on mobile data. Want Instagram and TikTok in the same box? The <a href="/">Facebook video downloader</a> on our home page takes links from all three apps.
+  </p>
+
+  <h3>Supported links</h3>
+  <ul>
+    <li>Videos on pages and public profiles: <code>facebook.com/page/videos/…</code></li>
+    <li>Facebook Watch: <code>facebook.com/watch/?v=…</code></li>
+    <li>Reels: <code>facebook.com/reel/…</code> (see the <a href="/facebook-reels-downloader">Reels downloader</a>)</li>
+    <li>Share links: <code>facebook.com/share/v/…</code> and <code>fb.watch/…</code></li>
+    <li>Mobile links from <code>m.facebook.com</code></li>
+  </ul>
+
+  <h2>How to copy a Facebook video link</h2>
+  <h3>In the app</h3>
+  <p>Tap <strong>Share</strong> under the video, then <strong>Copy link</strong>. On some posts it's under the three dots (…) at the top.</p>
+  <h3>On a computer</h3>
+  <p>Click the video's timestamp (for example "2h") to open it on its own, then copy the address from the browser bar.</p>
+
+  <h2>Why a video might not download</h2>
+  <ul>
+    <li><strong>It's private:</strong> friends-only posts and private groups need a login.</li>
+    <li><strong>It's still live:</strong> wait until the broadcast ends.</li>
+    <li><strong>It was removed,</strong> or the link was copied incompletely.</li>
+  </ul>
+</ToolPage>

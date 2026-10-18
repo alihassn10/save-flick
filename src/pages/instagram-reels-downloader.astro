@@ -1,0 +1,61 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { SITE } from '../config/site';
+
+const steps = [
+  { title: 'Copy the Reel link', text: 'In Instagram, tap the paper-plane (Share) icon on the Reel and choose Copy link.' },
+  { title: 'Paste it above', text: 'Paste the instagram.com/reel/… link and press Download.' },
+  { title: 'Save the MP4', text: 'Download the Reel in its original resolution, with sound.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I download an Instagram Reel?',
+    a: 'Tap the Share icon on the Reel, choose Copy link, paste it above and press Download. The Reel saves as an MP4 with its audio.',
+  },
+  {
+    q: 'Do I need to log in to Instagram?',
+    a: 'No. We never ask for your Instagram login. Reels from public accounts download without one.',
+  },
+  {
+    q: 'Can I download Reels from private accounts?',
+    a: 'No. Private accounts are only visible to approved followers, and we respect that.',
+  },
+  {
+    q: 'What quality are downloaded Reels?',
+    a: 'The quality Instagram serves publicly, usually 1080 pixels wide. The exact resolution and file size appear on the button before you download.',
+  },
+  {
+    q: 'Can I download Instagram Stories?',
+    a: 'Not yet. Instagram only shows Stories to logged-in users, so they can’t be fetched without an account.',
+  },
+  {
+    q: 'Where do Reels save on iPhone?',
+    a: 'Safari saves them to Files → Downloads. Open the file, tap Share, then Save Video to move it into Photos.',
+  },
+];
+---
+
+<ToolPage
+  title={`Instagram Reels Downloader: Download IG Reels in HD | ${SITE.fullName}`}
+  description="Download Instagram Reels in HD as MP4 with sound. No Instagram login needed. Works on iPhone, Android and PC. Free."
+  eyebrow="Instagram Reels · No login"
+  h1="Instagram Reels Downloader"
+  subtitle="Save public Instagram Reels in their original quality, with sound, without logging in."
+  placeholder="Paste an Instagram Reel link"
+  steps={steps}
+  faqs={faqs}
+>
+  <h2>Save Instagram Reels without logging in</h2>
+  <p>
+    Paste a Reel link and {SITE.name} fetches the original MP4 from Instagram's servers, with the music and voice intact.
+    You never type your Instagram password here, and we don't ask for it.
+  </p>
+  <h3>Preview before you save</h3>
+  <p>Play the Reel right on this page to make sure it's the right one, then download it in one tap.</p>
+  <h3>Also works for</h3>
+  <ul>
+    <li><a href="/instagram-video-downloader">Instagram videos</a>: feed videos and older IGTV posts.</li>
+    <li><a href="/instagram-photo-downloader">Instagram photos and carousels</a>: every image in full size.</li>
+  </ul>
+</ToolPage>

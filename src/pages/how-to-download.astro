@@ -1,0 +1,61 @@
+---
+import TextPage from '../components/TextPage.astro';
+import { SITE } from '../config/site';
+---
+
+<TextPage
+  title={`How to Download Facebook, Instagram & TikTok Videos | ${SITE.fullName}`}
+  description={`Step-by-step guide to saving Facebook, Instagram and TikTok videos with ${SITE.name} on iPhone, Android and computer, plus installing it as an app.`}
+  eyebrow="Guide"
+  h1="How to download videos with Save Flick"
+>
+  <h2>The short version</h2>
+  <ol>
+    <li>In Facebook, Instagram or TikTok, tap <strong>Share → Copy link</strong> on the video or post.</li>
+    <li>Open <a href="/">{SITE.domain}</a> and paste the link (or tap <strong>Paste</strong>).</li>
+    <li>Pick the file you want. Each option shows its resolution and size.</li>
+  </ol>
+
+  <h2>Finding the link in each app</h2>
+  <h3>Facebook</h3>
+  <p>
+    Tap <strong>Share</strong> under the video, then <strong>Copy link</strong>. For Reels, tap the three dots (…) and
+    choose <strong>Copy link</strong>. On a computer, click the post's timestamp and copy the address bar.
+  </p>
+  <h3>Instagram</h3>
+  <p>Tap the paper-plane (Share) icon under the Reel or post and choose <strong>Copy link</strong>. Stories can't be downloaded yet.</p>
+  <h3>TikTok</h3>
+  <p>Tap the <strong>Share</strong> arrow on the right side of the video, then <strong>Copy link</strong>. Short links like vm.tiktok.com work too.</p>
+
+  <h2>Saving on iPhone and iPad</h2>
+  <p>
+    Safari saves downloads to the <strong>Files</strong> app, in the Downloads folder. To move a video into Photos, open it
+    in Files, tap <strong>Share</strong> and choose <strong>Save Video</strong>. Photos work the same way with Save Image.
+  </p>
+
+  <h2>Saving on Android</h2>
+  <p>Files go to the <strong>Downloads</strong> folder and appear in Google Photos or your gallery app.</p>
+
+  <h3>Install Save Flick for one-tap sharing</h3>
+  <p>
+    In Chrome, open the menu (⋮) and choose <strong>Install app</strong> (or "Add to Home screen"). After that, <strong>Save Flick</strong> appears in the Share menu of Facebook, Instagram and TikTok. Share a video to it and the
+    download options open straight away, with no copying or pasting. There's no app store and nothing to update.
+  </p>
+
+  <h2>Which quality should I choose?</h2>
+  <ul>
+    <li><strong>1080p / 1440p (AV1):</strong> the sharpest Facebook versions. They play in current browsers, VLC and recent phones.</li>
+    <li><strong>HD (H.264):</strong> plays on every device and in every editing app.</li>
+    <li><strong>SD:</strong> smallest file, good for saving data.</li>
+    <li><strong>No watermark (TikTok):</strong> the clean video without the TikTok logo.</li>
+    <li><strong>Audio only:</strong> just the sound, usually MP3.</li>
+  </ul>
+
+  <h2>Something not working?</h2>
+  <ul>
+    <li>Make sure the post is <strong>public</strong>. Private accounts, friends-only posts and private groups can't be downloaded.</li>
+    <li>Copy the link again from the Share button. Links copied from the address bar inside apps can be incomplete.</li>
+    <li>If Instagram says it's busy, wait a minute and try again.</li>
+    <li>Still stuck? <a href="/contact">Tell us the link</a> and we'll look into it.</li>
+  </ul>
+</TextPage>

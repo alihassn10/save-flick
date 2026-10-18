@@ -1,0 +1,88 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { SITE } from '../config/site';
+
+const steps = [
+  { title: 'Copy the TikTok link', text: 'Open the video in TikTok, tap Share (the arrow) and choose Copy link.' },
+  { title: 'Paste and press Download', text: 'Paste the link above. Short vm.tiktok.com links work too.' },
+  { title: 'Choose your file', text: 'Save it without the watermark, with the watermark, or as audio only.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I download a TikTok without the watermark?',
+    a: 'Copy the link from TikTok’s Share menu, paste it above and choose “No watermark”. You get the same video TikTok streams to its app, without the logo and username overlay.',
+  },
+  {
+    q: 'What quality are the downloads?',
+    a: 'The highest-quality H.264 version TikTok serves for that video, typically 720p. H.264 plays on every phone, computer and editing app.',
+  },
+  {
+    q: 'Where do downloaded TikToks go on iPhone?',
+    a: 'Safari saves them to Files → Downloads. Open the file, tap Share, then Save Video to move it into Photos.',
+  },
+  {
+    q: 'Where do they go on Android?',
+    a: 'Into the Downloads folder. They also show up in Google Photos or your gallery app.',
+  },
+  {
+    q: 'Why does it say the video isn’t available?',
+    a: 'The video is private, deleted, age-restricted or blocked in some regions. We can only save public videos.',
+  },
+  {
+    q: 'Does the creator know I downloaded their video?',
+    a: 'No. TikTok doesn’t notify creators when a public video is saved.',
+  },
+  {
+    q: 'Can I download TikTok photo slideshows?',
+    a: 'Yes. Paste the slideshow link and you get every photo separately, plus the music. See the TikTok slideshow downloader.',
+  },
+];
+---
+
+<ToolPage
+  title={`TikTok Video Downloader Without Watermark (HD MP4) | ${SITE.fullName}`}
+  description="Free TikTok video downloader with no watermark. Save TikTok videos in HD as MP4, or just the audio. No app or login. Works on iPhone, Android and PC."
+  eyebrow="TikTok · No watermark · HD"
+  h1="TikTok Video Downloader Without Watermark"
+  subtitle="Download TikTok videos in HD with no watermark and no username overlay. Free and nothing to install."
+  placeholder="Paste a TikTok link"
+  steps={steps}
+  faqs={faqs}
+  crumb="TikTok Video Downloader"
+  keywords={['tiktok video downloader', 'tiktok video downloader without watermark', 'tiktok video downloader no watermark', 'tiktok video downloader hd']}
+>
+  <h2>TikTok video downloader, no watermark</h2>
+  <p>
+    Every TikTok you save from the app has a bouncing TikTok logo and the creator's username burned in. This <strong>TikTok video downloader</strong> fetches the clean version of the same video, the one TikTok uses for
+    playback, so you get the full frame without the overlay.
+  </p>
+  <p>Prefer to keep the credit visible? Pick the watermarked version, or grab just the audio.</p>
+
+  <h3>Works with every kind of TikTok link</h3>
+  <ul>
+    <li>Full links: <code>tiktok.com/@username/video/…</code></li>
+    <li>Short share links: <code>vm.tiktok.com/…</code> and <code>vt.tiktok.com/…</code></li>
+    <li>Photo slideshows: <code>tiktok.com/@username/photo/…</code></li>
+    <li>Whole share messages. Paste the text and we find the link inside it.</li>
+  </ul>
+
+  <h3>HD that plays everywhere</h3>
+  <p>
+    TikTok keeps several copies of each video, some in H.265, which older phones and many editors can't open. We pick the
+    best <strong>H.264</strong> copy, so the file plays everywhere and drops straight into CapCut, Premiere or iMovie.
+  </p>
+
+  <h2>Save TikToks on any device</h2>
+  <h3>iPhone and iPad</h3>
+  <ol>
+    <li>In TikTok, tap <strong>Share → Copy link</strong>.</li>
+    <li>Open {SITE.domain} in Safari, paste the link and tap <strong>Download</strong>.</li>
+    <li>Tap the file you want. Safari saves it to <strong>Files → Downloads</strong>.</li>
+    <li>To move it into Photos, open the file, tap Share, then <strong>Save Video</strong>.</li>
+  </ol>
+  <h3>Android</h3>
+  <p>Copy the link, paste it here in Chrome and tap Download. Install {SITE.name} as an app and you can share TikToks to it directly.</p>
+  <h3>Windows, Mac and Linux</h3>
+  <p>Copy the link from tiktok.com's address bar and paste it here. The MP4 saves to your Downloads folder.</p>
+</ToolPage>

@@ -1,0 +1,211 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Downloader from './Downloader.astro';
+import AdSlot from './AdSlot.astro';
+import { SITE, TOOLS } from '../config/site';
+
+export interface Step {
+  title: string;
+  text: string;
+}
+export interface Faq {
+  q: string;
+  a: string;
+}
+export interface Feature {
+  title: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  h1: string;
+  subtitle: string;
+  placeholder?: string;
+  steps: Step[];
+  features?: Feature[];
+  faqs: Faq[];
+  keywords?: string[];
+  /** Short page name for the breadcrumb schema. */
+  crumb?: string;
+  stepsHeading?: string;
+  featuresHeading?: string;
+}
+
+const DEFAULT_FEATURES: Feature[] = [
+  { title: 'Real quality labels', text: 'Every file shows its actual resolution and size before you save it. No vague “up to 4K” promises.' },
+  { title: 'Up to 1440p on Facebook', text: 'We join Facebook’s separate high-resolution video and audio into one MP4, so you get more than 720p.' },
+  { title: 'Every photo, not just one', text: 'TikTok slideshows and Instagram carousels come out as separate full-size photos, with Download all.' },
+  { title: 'No watermark on TikTok', text: 'Get the clean video TikTok streams to its app, without the bouncing logo and username.' },
+  { title: 'Preview first', text: 'Play the video right on the page to make sure it’s the right one before you download.' },
+  { title: 'No pop-ups, no app', text: 'One clear button per file. No redirects, no “choose a server”, nothing to install.' },
+];
+
+const {
+  title,
+  description,
+  eyebrow,
+  h1,
+  subtitle,
+  placeholder,
+  steps,
+  features = DEFAULT_FEATURES,
+  faqs,
+  keywords,
+  crumb = h1,
+  stepsHeading = 'Three steps, about ten seconds',
+  featuresHeading = "Built to be the downloader you don't have to fight with",
+} = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, SITE.url).href;
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const related = TOOLS.filter((t) => t.href !== here);
+const isHome = here === '/';
+const orgId = `${SITE.url}/#organization`;
+
+const schema: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: h1,
+    url: pageUrl,
+    description,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires a modern web browser',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@id': orgId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      // Google allows simple HTML in answers; links must be absolute there.
+      acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/href="\//g, `href="${SITE.url}/`) },
+    })),
+  },
+  isHome
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          { '@type': 'Organization', '@id': orgId, name: SITE.fullName, alternateName: SITE.name, url: SITE.url, logo: `${SITE.url}/icon-512.png`, email: SITE.contactEmail },
+          { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.fullName, alternateName: SITE.name, url: SITE.url, inLanguage: 'en', publisher: { '@id': orgId } },
+        ],
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: SITE.fullName, item: SITE.url },
+          { '@type': 'ListItem', position: 2, name: crumb, item: pageUrl },
+        ],
+      },
+];
+---
+
+<Layout title={title} description={description} schema={schema} keywords={keywords}>
+  <section class="hero-mesh border-b border-hairline">
+    <div class="page pt-16 pb-20 text-center sm:pt-24 sm:pb-28">
+      <p class="font-mono text-eyebrow text-body uppercase">{eyebrow}</p>
+      <h1 class="mx-auto mt-4 max-w-3xl text-[36px] leading-[40px] font-semibold tracking-[-1.6px] text-ink sm:text-display-xl">{h1}</h1>
+      <p class="mx-auto mt-5 max-w-xl text-body-lg text-body">{subtitle}</p>
+      <div class="mt-10">
+        <Downloader placeholder={placeholder} />
+      </div>
+      <ul class="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="Supported platforms">
+        {
+          ['Facebook', 'Instagram', 'TikTok'].map((p) => (
+            <li class="rounded-pill-category border border-hairline bg-elevated/80 px-3 py-1 text-button-md text-ink">{p}</li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <AdSlot slot="top" />
+
+  <section class="page py-24">
+    <p class="font-mono text-eyebrow text-mute uppercase">How it works</p>
+    <h2 class="mt-3 text-heading-lg text-ink">{stepsHeading}</h2>
+    <ol class="mt-10 grid gap-4 md:grid-cols-3">
+      {
+        steps.map((s, i) => (
+          <li class="rounded-md border border-hairline bg-elevated p-6">
+            <span class="font-mono text-eyebrow text-mute">0{i + 1}</span>
+            <h3 class="mt-3 text-heading-md text-ink">{s.title}</h3>
+            <p class="mt-2 text-body">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="border-y border-hairline bg-elevated py-24">
+    <div class="page">
+      <p class="font-mono text-eyebrow text-mute uppercase">Why Save Flick</p>
+      <h2 class="mt-3 max-w-2xl text-heading-lg text-ink">{featuresHeading}</h2>
+      <div class="mt-10 grid gap-px overflow-hidden rounded-md border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+        {
+          features.map((f) => (
+            <div class="bg-elevated p-6">
+              <h3 class="text-label-sm text-ink">{f.title}</h3>
+              <p class="mt-2 text-body">{f.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <article class="rich-text page max-w-3xl! py-8">
+    <slot />
+  </article>
+
+  <AdSlot slot="middle" />
+
+  <section class="page max-w-3xl! py-16">
+    <p class="font-mono text-eyebrow text-mute uppercase">FAQ</p>
+    <h2 class="mt-3 text-heading-lg text-ink">Frequently asked questions</h2>
+    <div class="mt-8 divide-y divide-hairline rounded-md border border-hairline bg-elevated">
+      {
+        faqs.map((f) => (
+          <details class="group p-5">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-ink">
+              <h3 class="text-label-sm">{f.q}</h3>
+              <span class="mt-0.5 text-mute transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            {/* Answers are authored in the page files; plain text or simple HTML. */}
+            <div class="rich-text mt-3 text-body-lg text-body [&>*:last-child]:mb-0" set:html={f.a} />
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="page py-16">
+    <p class="font-mono text-eyebrow text-mute uppercase">More tools</p>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        related.map((t) => (
+          <a href={t.href} class="flex items-center justify-between rounded-md border border-hairline bg-elevated px-4 py-3 text-label-sm text-ink transition-shadow hover:shadow-floating">
+            {t.label}
+            <span class="text-mute" aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <AdSlot slot="bottom" />
+
+  <section class="border-t border-hairline py-24 text-center">
+    <div class="page">
+      <h2 class="mx-auto max-w-xl text-[32px] leading-[38px] font-semibold tracking-[-1.28px] text-ink sm:text-display-xl">Got another link?</h2>
+      <p class="mx-auto mt-4 max-w-md text-body-lg text-body">Facebook, Instagram or TikTok: paste it and save it in seconds.</p>
+      <a href="#download" class="mt-8 inline-flex h-12 items-center rounded-pill bg-primary px-7 text-button-lg text-on-primary hover:opacity-85">Paste a link</a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,57 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { SITE } from '../config/site';
+
+const steps = [
+  { title: 'Copy the Reel link', text: 'Tap Share or the three dots (…) on the Reel and choose Copy link.' },
+  { title: 'Paste it above', text: 'Paste the facebook.com/reel/… link and press Download.' },
+  { title: 'Save the MP4', text: 'Pick 1080p or HD. The Reel keeps its original vertical format and sound.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I download a Facebook Reel?',
+    a: 'Open the Reel, tap Share or the three dots, choose Copy link, paste it above and press Download. Pick 1080p for the sharpest file.',
+  },
+  {
+    q: 'Do downloaded Reels have a watermark?',
+    a: 'No. You get the video file Facebook plays, and we never add a logo of our own.',
+  },
+  {
+    q: 'Do Reels keep their music?',
+    a: 'Yes. Every MP4 includes the Reel’s full audio track, music included.',
+  },
+  {
+    q: 'Can I back up my own Reels?',
+    a: 'Yes. Paste the link to your published Reel to get a clean copy you can archive or repost elsewhere.',
+  },
+  {
+    q: 'Why does my Reel link not work?',
+    a: 'The Reel is probably shared with friends only. Only public Reels can be downloaded.',
+  },
+];
+---
+
+<ToolPage
+  title={`Facebook Reels Downloader: Save FB Reels in 1080p | ${SITE.fullName}`}
+  description="Download Facebook Reels in 1080p or HD as MP4 with sound. Paste the Reel link and save it to your phone or PC. Free, no login or app."
+  eyebrow="Facebook Reels · 1080p"
+  h1="Facebook Reels Downloader"
+  subtitle="Save public Facebook Reels in 1080p with sound, straight to your phone or computer."
+  placeholder="Paste a Facebook Reel link"
+  steps={steps}
+  faqs={faqs}
+>
+  <h2>Download Facebook Reels to your camera roll</h2>
+  <p>
+    Facebook lets you save a Reel to a collection inside the app, but not to your phone. {SITE.name} saves the actual
+    MP4, in <strong>1080p</strong> where Facebook has it, so you can watch it offline or keep a backup of your own Reels.
+  </p>
+  <h3>Sharper than other Reels downloaders</h3>
+  <p>
+    Facebook stores the sharpest version of a Reel as separate picture and sound streams. We join them into one file,
+    so you get 1080p instead of the usual 720p.
+  </p>
+  <h3>Regular videos too</h3>
+  <p>The same box handles normal videos and Watch links. See the <a href="/facebook-video-downloader">Facebook video downloader</a>.</p>
+</ToolPage>

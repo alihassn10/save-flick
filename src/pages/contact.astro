@@ -1,0 +1,81 @@
+---
+import TextPage from '../components/TextPage.astro';
+import { SITE } from '../config/site';
+
+const topics = ['A link isn\'t working', 'Feature request', 'Copyright / DMCA', 'Advertising', 'Something else'];
+const field =
+  'h-11 w-full rounded-sm border border-hairline bg-elevated px-3 text-body-lg text-ink outline-none placeholder:text-faint focus:border-ink';
+---
+
+<TextPage eyebrow="Company" title={`Contact Us | ${SITE.fullName}`} description={`Contact the ${SITE.name} team with questions, bug reports, feature ideas or copyright requests.`} h1="Contact us">
+  <p>We read every message and usually reply within 2 business days.</p>
+
+  <form id="contact-form" class="mt-8 mb-12 grid gap-5 rounded-md border border-hairline bg-elevated p-5 shadow-whisper sm:p-6" data-email={SITE.contactEmail}>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="grid gap-1.5">
+        <span class="text-label-sm text-ink">Name</span>
+        <input name="name" type="text" autocomplete="name" required maxlength="100" class={field} />
+      </label>
+      <label class="grid gap-1.5">
+        <span class="text-label-sm text-ink">Email</span>
+        <input name="email" type="email" autocomplete="email" required maxlength="200" class={field} />
+      </label>
+    </div>
+    <label class="grid gap-1.5">
+      <span class="text-label-sm text-ink">Topic</span>
+      <select name="topic" class={field}>
+        {topics.map((t) => <option>{t}</option>)}
+      </select>
+    </label>
+    <label class="grid gap-1.5">
+      <span class="text-label-sm text-ink">Message</span>
+      <textarea
+        name="message"
+        required
+        rows="6"
+        maxlength="4000"
+        placeholder="If a link failed, paste it here with your device and browser."
+        class={`${field} h-auto py-2.5`}
+      ></textarea>
+    </label>
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <span class="text-body-sm text-mute">This opens your email app with the message ready to send.</span>
+      <button
+        type="submit"
+        class="inline-flex h-11 items-center justify-center rounded-pill bg-primary px-6 text-button-lg text-on-primary transition-opacity hover:opacity-85"
+      >
+        Send message
+      </button>
+    </div>
+  </form>
+
+  <h2>Email</h2>
+  <p>Prefer to write directly? Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+
+  <h2>Reporting a problem</h2>
+  <p>If a link doesn't work, please include:</p>
+  <ul>
+    <li>The link you pasted.</li>
+    <li>Your device and browser (for example, iPhone with Safari).</li>
+    <li>The error message you saw.</li>
+  </ul>
+  <p>Private posts, Stories that need a login, and deleted posts can't be downloaded.</p>
+
+  <h2>Copyright</h2>
+  <p>For copyright and takedown requests, see our <a href="/dmca">DMCA policy</a>.</p>
+
+  <h2>Privacy</h2>
+  <p>We use your name and email only to reply. See our <a href="/privacy-policy">Privacy Policy</a>.</p>
+</TextPage>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) ?? '').trim();
+    const subject = `[${get('topic')}] Message from ${get('name')}`;
+    const body = `${get('message')}\n\n—\n${get('name')}\n${get('email')}`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

@@ -1,0 +1,35 @@
+---
+import TextPage from '../components/TextPage.astro';
+import { SITE } from '../config/site';
+---
+
+<TextPage eyebrow="Legal"
+  title={`DMCA & Copyright Policy | ${SITE.fullName}`}
+  description={`How to submit a copyright or DMCA request to ${SITE.name}.`}
+  h1="DMCA & Copyright Policy"
+  updated="October 17, 2026"
+>
+  <p>
+    {SITE.name} respects the rights of creators. We do not host videos, audio or images. All content is fetched on
+    request from the platform where it was published, and we keep no copies.
+  </p>
+
+  <h2>Blocking your content</h2>
+  <p>
+    If you own content and don't want it to be downloadable through {SITE.name}, send us the links and we will block
+    them on our service. The best way to remove content completely is to report it to the platform directly,
+    since they host it.
+  </p>
+
+  <h2>How to send a notice</h2>
+  <p>Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> with the subject "DMCA notice" and include:</p>
+  <ol>
+    <li>Your name and contact details.</li>
+    <li>A description of the copyrighted work.</li>
+    <li>The exact links (Facebook, Instagram or TikTok URLs) you want blocked.</li>
+    <li>A statement that you have a good-faith belief the use is not authorised by the copyright owner, its agent or the law.</li>
+    <li>A statement, under penalty of perjury, that the information is accurate and that you are the owner or authorised to act for the owner.</li>
+    <li>Your physical or electronic signature.</li>
+  </ol>
+  <p>We aim to act on valid notices within 2 business days.</p>
+</TextPage>
