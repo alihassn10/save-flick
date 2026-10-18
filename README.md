@@ -41,9 +41,10 @@ static files and `/api/*` runs as one Node function (`maxDuration` 300s, respons
   - `facebook.ts`: `browser_native_hd_url` / `browser_native_sd_url` (progressive, up to 720p) plus the page's DASH
     manifest (`dash.ts`). Streams ≥1080p (usually AV1) are offered as merged downloads. Matches are taken
     near the requested video ID because pages embed other videos too.
-  - `instagram.ts`: reads the logged-out embed page `instagram.com/p/{code}/embed/captioned/`. Its data is a JSON
-    string (`contextJSON`) inside the bootstrap script, decoded with two `JSON.parse` calls. Handles reels,
-    videos, photos and carousels (`edge_sidecar_to_children`). Stories need login and are rejected with a message.
+  - `instagram.ts`: reads the logged-out post page `instagram.com/p/{code}/`. The media is the Relay prefetch
+    `xig_polaris_media.if_not_gated_logged_out` inside an `application/json` script tag (`video_versions` for
+    progressive MP4s with sound, `image_versions2` for photos, `carousel_media` for carousels). The old
+    `/embed/captioned/` page stopped returning post data in October 2026. Stories need login and are rejected.
 - `src/lib/merge.ts`: ffmpeg `-c copy` of DASH video + audio into fragmented MP4, streamed to the visitor.
   It has a concurrency cap, a timeout and kills the process when the client disconnects.
 - `src/lib/token.ts`: HMAC-signed, 1-hour download tokens, so `/api/download` is not an open proxy.

@@ -1,4 +1,4 @@
-import { BROWSER_UAS, fetchWithTimeout } from '../http';
+import { BROWSER_UAS, fetchWithTimeout, pageHeaders } from '../http';
 import { ExtractError, type ExtractResult, type RawMedia } from './types';
 
 const HOST_RE = /(^|\.)(instagram\.com|instagr\.am)$/i;
@@ -8,79 +8,91 @@ export function isInstagramUrl(url: URL): boolean {
   return HOST_RE.test(url.hostname);
 }
 
-interface Resource {
-  src: string;
-  config_width: number;
-  config_height: number;
-}
-interface IgNode {
-  __typename: 'GraphVideo' | 'GraphImage' | 'GraphSidecar';
-  id: string;
-  shortcode?: string;
-  is_video?: boolean;
-  video_url?: string;
-  display_url?: string;
-  display_resources?: Resource[];
-  dimensions?: { width: number; height: number };
-  video_duration?: number;
-  owner?: { username?: string };
-  edge_media_to_caption?: { edges?: { node?: { text?: string } }[] };
-  edge_sidecar_to_children?: { edges?: { node: IgNode }[] };
+interface IgMedia {
+  __typename?: string;
+  code?: string;
+  /** 1 photo, 2 video, 8 carousel. */
+  media_type?: number;
+  original_width?: number;
+  original_height?: number;
+  display_uri?: string;
+  image_versions2?: { candidates?: { url: string }[] };
+  video_versions?: { type: number; url: string }[];
+  video_dash_manifest?: string;
+  carousel_media?: IgMedia[];
+  user?: { username?: string };
+  caption?: { text?: string } | null;
 }
 
-/**
- * Public posts are read from Instagram's embed page, which works without logging in.
- * Its data is a JSON document stored as a string inside the page's bootstrap script.
- */
-async function fetchEmbed(code: string): Promise<IgNode | undefined> {
-  const start = Math.floor(Math.random() * BROWSER_UAS.length);
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const ua = BROWSER_UAS[(start + attempt) % BROWSER_UAS.length];
-    const res = await fetchWithTimeout(`https://www.instagram.com/p/${code}/embed/captioned/`, {
-      headers: {
-        'User-Agent': ua,
-        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
-        'Sec-Fetch-Dest': 'iframe',
-        'Sec-Fetch-Mode': 'navigate',
-        'Sec-Fetch-Site': 'cross-site',
-      },
-    });
-    if (res.status === 404) return undefined;
-    const html = await res.text();
-    const raw = html.match(/"contextJSON":"((?:[^"\\]|\\.)*)"/)?.[1];
-    if (!raw) continue;
-    const ctx = JSON.parse(JSON.parse(`"${raw}"`) as string);
-    if (ctx?.context?.copyright_blocked) {
-      throw new ExtractError('This post is blocked for copyright reasons and cannot be downloaded.', 451);
-    }
-    return ctx?.gql_data?.shortcode_media ?? undefined;
+interface PolarisMedia {
+  code?: string;
+  /** Null when the post is private, age-gated or region-blocked for logged-out visitors. */
+  if_not_gated_logged_out?: IgMedia | null;
+}
+
+function findPolaris(value: unknown): PolarisMedia | undefined {
+  if (!value || typeof value !== 'object') return undefined;
+  const obj = value as Record<string, unknown>;
+  if (obj.xig_polaris_media && typeof obj.xig_polaris_media === 'object') return obj.xig_polaris_media as PolarisMedia;
+  for (const child of Object.values(obj)) {
+    const hit = findPolaris(child);
+    if (hit) return hit;
   }
   return undefined;
 }
 
-function bestImage(node: IgNode): { url: string; width?: number; height?: number } | undefined {
-  const best = [...(node.display_resources ?? [])].sort((a, b) => b.config_width - a.config_width)[0];
-  if (best) return { url: best.src, width: best.config_width, height: best.config_height };
-  return node.display_url ? { url: node.display_url, ...node.dimensions } : undefined;
+/**
+ * Public posts are read from the logged-out post page. The media is in a Relay prefetch
+ * (`xig_polaris_media`) inside one of the page's `application/json` script tags.
+ * The old `/embed/captioned/` page now returns an error page for every post.
+ */
+async function fetchPost(code: string): Promise<IgMedia | undefined> {
+  const start = Math.floor(Math.random() * BROWSER_UAS.length);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const ua = BROWSER_UAS[(start + attempt) % BROWSER_UAS.length];
+    const res = await fetchWithTimeout(`https://www.instagram.com/p/${code}/`, { headers: pageHeaders(ua) });
+    if (res.status === 404) return undefined;
+    const html = await res.text();
+    const json = [...html.matchAll(/<script type="application\/json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map((m) => m[1])
+      .find((s) => s.includes('"xig_polaris_media"'));
+    if (!json) continue;
+    const polaris = findPolaris(JSON.parse(json));
+    if (polaris) return polaris.if_not_gated_logged_out ?? undefined;
+  }
+  return undefined;
 }
 
-function toMedia(node: IgNode, index: number, total: number): RawMedia | undefined {
+/** The first candidate is the original size (its URL has no `s640x640`-style resize). */
+function bestImage(m: IgMedia): string | undefined {
+  return m.image_versions2?.candidates?.[0]?.url ?? m.display_uri;
+}
+
+function durationOf(m: IgMedia): number | undefined {
+  const iso = m.video_dash_manifest?.match(/mediaPresentationDuration="PT(?:(\d+)H)?(?:(\d+)M)?([\d.]+)S"/);
+  if (!iso) return undefined;
+  return Math.round(Number(iso[1] ?? 0) * 3600 + Number(iso[2] ?? 0) * 60 + Number(iso[3]));
+}
+
+function toMedia(m: IgMedia, index: number, total: number): RawMedia | undefined {
   const suffix = total > 1 ? ` ${index + 1}` : '';
-  const { width, height } = node.dimensions ?? {};
-  if (node.is_video && node.video_url) {
+  const width = m.original_width;
+  const height = m.original_height;
+  // video_versions are progressive MP4s with sound, best first.
+  const video = m.video_versions?.[0]?.url;
+  if (video) {
     const p = width && height ? Math.min(width, height) : undefined;
     return {
       kind: 'video',
       label: total > 1 ? `Video${suffix}` : `${p ? `${p}p` : 'HD'} · MP4`,
-      url: node.video_url,
+      url: video,
       ext: 'mp4',
       width,
       height,
     };
   }
-  const img = bestImage(node);
-  return img ? { kind: 'image', label: `Photo${suffix}`, url: img.url, ext: 'jpg', width: img.width, height: img.height } : undefined;
+  const img = bestImage(m);
+  return img ? { kind: 'image', label: `Photo${suffix}`, url: img, ext: 'jpg', width, height } : undefined;
 }
 
 export async function extractInstagram(input: URL): Promise<ExtractResult> {
@@ -90,27 +102,26 @@ export async function extractInstagram(input: URL): Promise<ExtractResult> {
   const code = input.pathname.match(CODE_RE)?.[1];
   if (!code) throw new ExtractError('Paste a link to an Instagram post, Reel or video (instagram.com/p/… or /reel/…).');
 
-  const node = await fetchEmbed(code);
-  if (!node) {
+  const post = await fetchPost(code);
+  if (!post) {
     throw new ExtractError(
       'Instagram did not return this post. It may be private or deleted, or Instagram is busy. Please try again in a minute.',
       503,
     );
   }
 
-  const children = node.edge_sidecar_to_children?.edges?.map((e) => e.node) ?? [];
-  const items = children.length ? children : [node];
-  const media = items.map((n, i) => toMedia(n, i, items.length)).filter((m): m is RawMedia => !!m);
+  const items = post.carousel_media?.length ? post.carousel_media : [post];
+  const media = items.map((m, i) => toMedia(m, i, items.length)).filter((m): m is RawMedia => !!m);
   if (media.length === 0) throw new ExtractError('No downloadable files were found in this post.', 404);
 
-  const caption = node.edge_media_to_caption?.edges?.[0]?.node?.text?.trim();
+  const caption = post.caption?.text?.trim();
   return {
     platform: 'instagram',
     id: code,
     title: caption || 'Instagram post',
-    author: node.owner?.username ? `@${node.owner.username}` : undefined,
-    thumbnail: node.display_url,
-    durationSec: node.video_duration ? Math.round(node.video_duration) : undefined,
+    author: post.user?.username ? `@${post.user.username}` : undefined,
+    thumbnail: post.display_uri ?? bestImage(items[0]),
+    durationSec: durationOf(post),
     media,
   };
 }
