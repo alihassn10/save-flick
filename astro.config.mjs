@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 
-import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap';
 
@@ -10,8 +10,11 @@ export default defineConfig({
   site: 'https://saveflick.com',
   trailingSlash: 'never',
 
-  adapter: node({
-    mode: 'standalone',
+  adapter: vercel({
+    // ffmpeg-static resolves its binary at runtime, so file tracing can miss it.
+    includeFiles: [`./node_modules/ffmpeg-static/ffmpeg${process.platform === 'win32' ? '.exe' : ''}`],
+    // Downloads stream through the function, so give long Facebook HD merges room to finish.
+    maxDuration: 300,
   }),
 
   fonts: [

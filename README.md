@@ -1,6 +1,6 @@
 # Save Flick (saveflick.com)
 
-Free downloader for Facebook, Instagram and TikTok. Astro 7 with server API routes (Node adapter, standalone),
+Free downloader for Facebook, Instagram and TikTok. Astro 7 with server API routes (Vercel adapter),
 Tailwind CSS 4, and a design system from `DESIGN.md`.
 
 ## Develop
@@ -12,16 +12,16 @@ npx astro check
 npm run build
 ```
 
-## Production
+## Production (Vercel)
 
-```bash
-npm run build
-PORT=3000 HOST=0.0.0.0 DOWNLOAD_SECRET=<long random string> node dist/server/entry.mjs
-```
+Import the Git repo in the Vercel dashboard (framework preset: Astro) or run `vercel deploy`. Pages are served as
+static files and `/api/*` runs as one Node function (`maxDuration` 300s, response streaming).
 
-This needs a Node 22+ server (VPS, Railway, Render, Fly.io…). It can't be hosted as a static site, because `/api/*`
-runs on the server. `ffmpeg-static` ships the ffmpeg binary used for Facebook 1080p+ merging. Install on the
-target OS (`npm ci` on the server), don't copy `node_modules` from Windows.
+- Set `DOWNLOAD_SECRET` in Project → Settings → Environment Variables before the first deploy.
+- Let Vercel build it. Don't `vercel deploy --prebuilt` from Windows: the function would ship `ffmpeg.exe`.
+- `ffmpeg-static` downloads ffmpeg in an install script, approved under `allowScripts` in `package.json` for npm 11+.
+  If you bump its version, run `npm install-scripts approve ffmpeg-static` again.
+- Rate limits are in memory, so on Vercel they are per function instance and only a rough guard.
 
 | Env var | Purpose |
 |---|---|
